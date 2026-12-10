@@ -2,6 +2,7 @@
 import { defineConfig } from 'astro/config';
 import cloudflare from '@astrojs/cloudflare';
 import react from '@astrojs/react';
+import sitemap from '@astrojs/sitemap';
 import tailwindcss from '@tailwindcss/vite';
 
 export default defineConfig({
@@ -12,7 +13,11 @@ export default defineConfig({
   adapter: cloudflare({ imageService: 'compile' }),
   // No Astro sessions: auth lives in Supabase, so no KV namespace gets provisioned.
   session: false,
-  integrations: [react()],
+  integrations: [
+    react(),
+    // The dashboard and its API stay out of search results.
+    sitemap({ filter: (page) => !/\/(admin|api)\//.test(new URL(page).pathname) }),
+  ],
   vite: {
     plugins: [tailwindcss()],
   },

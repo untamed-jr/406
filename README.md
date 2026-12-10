@@ -14,6 +14,8 @@
 [![Linted with ESLint](https://img.shields.io/github/package-json/dependency-version/untamed-jr/406/dev/eslint?label=eslint&logo=eslint&logoColor=white&color=4B32C3)](https://eslint.org)
 [![SQL: SQLFluff](https://img.shields.io/badge/SQL-SQLFluff-2F6DB5)](https://sqlfluff.com)
 [![Tested with Vitest](https://img.shields.io/github/package-json/dependency-version/untamed-jr/406/dev/vitest?label=vitest&logo=vitest&logoColor=white&color=6E9F18)](https://vitest.dev)
+[![Tested with Playwright](https://img.shields.io/github/package-json/dependency-version/untamed-jr/406/dev/@playwright/test?label=playwright&logo=playwright&logoColor=white&color=2EAD33)](https://playwright.dev)
+[![Accessibility checked with axe](https://img.shields.io/github/package-json/dependency-version/untamed-jr/406/dev/@axe-core/playwright?label=axe&color=663399)](https://github.com/dequelabs/axe-core-npm)
 [![TypeScript](https://img.shields.io/github/package-json/dependency-version/untamed-jr/406/dev/typescript?label=typescript&logo=typescript&logoColor=white&color=3178C6)](https://www.typescriptlang.org)
 [![Conventional Commits](https://img.shields.io/badge/commits-conventional-FE5196?logo=conventionalcommits&logoColor=white)](https://www.conventionalcommits.org)
 
@@ -62,15 +64,15 @@ flowchart LR
 
 ## Tech stack
 
-| Layer     | Choice                                                                     |
-| --------- | -------------------------------------------------------------------------- |
-| Framework | Astro 7, React 19 (dashboard only), TypeScript 6                           |
-| Styling   | Tailwind CSS 4, self-hosted open-licence fonts, [design system](DESIGN.md) |
-| Hosting   | Cloudflare Workers                                                         |
-| Data      | Supabase (Postgres, Auth)                                                  |
-| Testing   | Vitest, PGlite (real Postgres in-process for RLS tests)                    |
-| Quality   | ESLint (with accessibility rules), Prettier, SQLFluff                      |
-| CI/CD     | GitHub Actions, CodeQL, Dependabot, actionlint                             |
+| Layer     | Choice                                                                       |
+| --------- | ---------------------------------------------------------------------------- |
+| Framework | Astro 7, React 19 (dashboard only), TypeScript 6                             |
+| Styling   | Tailwind CSS 4, self-hosted open-licence fonts, [design system](DESIGN.md)   |
+| Hosting   | Cloudflare Workers                                                           |
+| Data      | Supabase (Postgres, Auth)                                                    |
+| Testing   | Vitest, PGlite (real Postgres in-process for RLS tests), Playwright with axe |
+| Quality   | ESLint (with accessibility rules), Prettier, SQLFluff                        |
+| CI/CD     | GitHub Actions, CodeQL, Dependabot, actionlint                               |
 
 ## Quality and safety checks
 
@@ -81,8 +83,9 @@ Every pull request must pass these before it can merge into `main`:
 - A colour contrast test: every surface in the design system must meet WCAG 2.1 AA.
 - Unit tests, plus database tests that run the real migrations and check each access rule as different users.
 - SQL lint on the migrations.
+- Browser tests on desktop and phone sizes, against the built Worker: every page in the sitemap is checked with axe for WCAG 2.1 AA failures, and must set no cookies, store nothing in the browser and make no request to another site. Keyboard and menu behaviour are tested too.
 - A production build.
-- A privacy scan: it fails the build if an email address, phone number or secret key appears in the code or in the built site.
+- A privacy scan: it fails the build if an email address, phone number or secret key appears in the code or in the built site. Only the lodge's own published contact details are allowed.
 - Workflow lint, and CodeQL code scanning.
 
 All third-party GitHub Actions are pinned to a commit SHA.
@@ -92,14 +95,17 @@ All third-party GitHub Actions are pinned to a commit SHA.
 ```text
 src/
   pages/          Site pages and API routes (/api/health, /api/admin/*)
+  layouts/        The page layout: head tags, header, footer
+  components/     Site header and footer
   server/         Server-only code: user management, Supabase admin client, keep-alive
-  lib/            Code shared with the browser (permission model, Supabase client)
+  lib/            Code shared with the browser (lodge details, navigation, permission model, Supabase client)
   worker.ts       Worker entry: serves the site and runs the daily job
 supabase/
   migrations/     Database schema, access rules and grants
 tests/
   unit/           Unit tests
   db/             Database and row-level security tests (PGlite)
+  e2e/            Browser tests (Playwright and axe)
 scripts/          Privacy scanner
 docs/             Setup guide
 ```
@@ -120,6 +126,12 @@ Run every check that CI runs (format, lint, types, tests, build):
 
 ```bash
 npm run verify
+```
+
+Run the browser tests against a fresh build (the first time, install the browser with `npx playwright install chromium`):
+
+```bash
+npm run build && npm run test:e2e
 ```
 
 Format everything (SQL needs [SQLFluff](https://sqlfluff.com) 4.6.0, `pip install sqlfluff==4.6.0`):

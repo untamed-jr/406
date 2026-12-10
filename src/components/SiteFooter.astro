@@ -1,0 +1,61 @@
+---
+import { addressLines, business, mapHref } from '../lib/business';
+import { legalNav } from '../lib/nav';
+
+const year = new Date().getFullYear();
+---
+
+<footer class="theme-night mt-(--section-space)">
+  <div class="mx-auto grid max-w-(--content-wide) gap-10 px-(--gutter) py-14 md:grid-cols-[1.4fr_1fr_1fr]">
+    <div>
+      <p class="font-display text-h3">{business.name}</p>
+      <p class="text-ink-muted mt-2">{business.affiliation}</p>
+      <p class="text-ink-muted mt-1 text-sm">A constituent lodge of the {business.grandLodge}.</p>
+    </div>
+
+    <div>
+      <h2 class="label text-ink-muted">Find us</h2>
+      <address class="mt-3 not-italic">
+        {addressLines[0]}
+        <br />
+        {addressLines[1]}
+      </address>
+      <p class="mt-3">
+        <a href={mapHref}>Open in Maps</a>
+      </p>
+    </div>
+
+    <div>
+      <h2 class="label text-ink-muted">Get in touch</h2>
+      <ul class="mt-3 space-y-2">
+        <li>
+          <a href={business.phone.href}>{business.phone.display}</a>
+        </li>
+        <li>
+          <a href={`mailto:${business.email}`}>{business.email}</a>
+        </li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="border-rule border-t">
+    <div class="text-ink-muted mx-auto flex max-w-(--content-wide) flex-wrap items-center justify-between gap-x-8 gap-y-3 px-(--gutter) py-6 text-sm">
+      <p>
+        © {year} {business.name}
+      </p>
+      {legalNav.length > 0 && (
+        <nav aria-label="Policies">
+          <ul class="flex flex-wrap gap-x-6 gap-y-2">
+            {legalNav.map((link) => (
+              <li>
+                <a href={link.href} class="text-ink-muted">
+                  {link.label}
+                </a>
+              </li>
+            ))}
+          </ul>
+        </nav>
+      )}
+    </div>
+  </div>
+</footer>

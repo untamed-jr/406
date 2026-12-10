@@ -1,23 +1,68 @@
 ---
-import '../styles/global.css';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { addressLines, business, mapHref } from '../lib/business';
+
+const organization = {
+  '@context': 'https://schema.org',
+  '@type': 'Organization',
+  name: business.name,
+  url: Astro.site?.href,
+  foundingDate: String(business.founded),
+  email: business.email,
+  telephone: '+1-818-848-3750',
+  address: {
+    '@type': 'PostalAddress',
+    streetAddress: business.address.street,
+    addressLocality: business.address.city,
+    addressRegion: business.address.region,
+    postalCode: business.address.postalCode,
+    addressCountry: business.address.country,
+  },
+};
 ---
 
-<html lang="en">
-  <head>
-    <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <meta name="theme-color" content="#110c07" />
-    <title>Burbank Lodge No. 406</title>
-  </head>
-  <body class="theme-night">
-    <main class="flex min-h-svh flex-col justify-center px-(--gutter) py-(--section-space)">
-      <p class="label text-accent!">Free &amp; Accepted Masons</p>
-      <h1 class="mt-5">
-        Burbank <em>Lodge</em>
-        <br />
-        No. 406
-      </h1>
-      <p class="text-lede text-ink-muted mt-6 max-w-[44ch]">A new website is on its way.</p>
-    </main>
-  </body>
-</html>
+<BaseLayout
+  surface="night"
+  description="Burbank Lodge No. 406 is a lodge of Free & Accepted Masons that has met in Burbank, California, since 1909."
+>
+  <script type="application/ld+json" slot="head" set:html={JSON.stringify(organization)} />
+  <section class="mx-auto flex min-h-[78svh] max-w-(--content-wide) flex-col justify-center px-(--gutter) py-(--section-space)">
+    <p class="label text-accent!">{business.affiliation} · Burbank, California</p>
+    <h1 class="mt-5">
+      Burbank <em>Lodge</em>
+      <br />
+      No. 406
+    </h1>
+    <p class="text-lede text-ink-muted mt-6 max-w-[40ch]">
+      A lodge of Freemasons meeting in Burbank since {business.founded}.
+    </p>
+    <div class="mt-10 flex flex-wrap gap-4">
+      <a class="btn btn-primary" href="/contact/">
+        Plan a visit
+      </a>
+    </div>
+  </section>
+
+  <section aria-labelledby="visit-heading" class="border-rule border-t">
+    <div class="mx-auto grid max-w-(--content-wide) gap-10 px-(--gutter) py-(--section-space) md:grid-cols-2">
+      <div>
+        <p class="label">The lodge</p>
+        <h2 id="visit-heading" class="mt-3">
+          Find us on Irving Drive
+        </h2>
+      </div>
+      <div class="text-lede">
+        <address class="not-italic">
+          {addressLines[0]}
+          <br />
+          {addressLines[1]}
+        </address>
+        <p class="mt-6 flex flex-wrap gap-x-6 gap-y-2 text-base">
+          <a href={mapHref}>Open in Maps</a>
+          <a href={business.phone.href}>{business.phone.display}</a>
+          <a href={`mailto:${business.email}`}>{business.email}</a>
+        </p>
+      </div>
+    </div>
+  </section>
+</BaseLayout>
