@@ -1,0 +1,109 @@
+---
+import { getCollection, render } from 'astro:content';
+import { Image, getImage } from 'astro:assets';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { business } from '../lib/business';
+import { endsAt, formatDate, formatTimeRange, upcoming } from '../lib/event-time';
+
+// The page is built ahead of time, so the list is cut at build time and again
+// in the browser (the script below), in case a build is older than an event.
+const events = upcoming(
+  (await getCollection('events')).map((entry) => ({ ...entry.data, entry })),
+  new Date(),
+);
+
+const cards = await Promise.all(
+  events.map(async (event) => ({
+    ...event,
+    Content: (await render(event.entry)).Content,
+    flyerFull: event.flyer ? await getImage({ src: event.flyer.src, format: 'webp' }) : undefined,
+  })),
+);
+---
+
+<BaseLayout
+  title="Events"
+  description="Upcoming events at Burbank Lodge No. 406 that are open to the public, with dates, times and flyers."
+>
+  <div class="mx-auto max-w-(--content-wide) px-(--gutter) py-(--section-space)">
+    <p class="label">Events</p>
+    <h1 class="mt-4">Upcoming events</h1>
+    <p class="text-lede text-ink-muted mt-6 max-w-(--content-prose)">
+      These events are open to the public. Everyone is welcome.
+    </p>
+
+    {cards.length > 0 && (
+      <ul class="mt-14 grid gap-10" data-events>
+        {cards.map((event) => (
+          <li
+            class="card grid gap-8 md:grid-cols-[minmax(0,18rem)_1fr]"
+            data-ends={endsAt(event).toISOString()}
+          >
+            {event.flyer && event.flyerFull && (
+              <a href={event.flyerFull.src} class="block self-start">
+                <Image
+                  src={event.flyer.src}
+                  alt={event.flyer.alt}
+                  width={576}
+                  class="border-rule h-auto w-full rounded-(--radius-sm) border"
+                />
+                <span class="mt-2 inline-block text-sm">
+                  Full-size flyer<span class="sr-only"> for {event.title}</span>
+                </span>
+              </a>
+            )}
+            <article class:list={[!event.flyer && 'md:col-span-2']}>
+              <h2 class="text-h3">{event.title}</h2>
+              <dl class="mt-4 grid grid-cols-[auto_1fr] gap-x-6 gap-y-1">
+                <dt class="label self-center">Date</dt>
+                <dd>
+                  <time datetime={event.start.toISOString()}>{formatDate(event.start)}</time>
+                </dd>
+                <dt class="label self-center">Time</dt>
+                <dd>{formatTimeRange(event)}</dd>
+                <dt class="label self-center">Place</dt>
+                <dd>{event.location ?? `${business.shortName}, ${business.address.street}`}</dd>
+                <dt class="label self-center">Cost</dt>
+                <dd>{event.price ?? 'Free'}</dd>
+              </dl>
+              <p class="mt-5">{event.summary}</p>
+              <div class="prose-event mt-4">
+                <event.Content />
+              </div>
+            </article>
+          </li>
+        ))}
+      </ul>
+    )}
+
+    <p class:list={['mt-14 max-w-(--content-prose)', cards.length > 0 && 'hidden']} data-no-events>
+      {'No public events are posted right now. Call '}
+      <a href={business.phone.href}>{business.phone.display}</a>
+      {' or email '}
+      <a href={`mailto:${business.email}`}>{business.email}</a>
+      {' to ask what is coming up.'}
+    </p>
+
+    <section aria-labelledby="payment-heading" class="mt-16 max-w-(--content-prose)">
+      <h2 id="payment-heading" class="text-h3">
+        Paying for an event
+      </h2>
+      <p class="mt-4">
+        The lodge does not take payments online. When an event has a cost, it is the full price,
+        paid in cash or by check at the door.
+      </p>
+    </section>
+  </div>
+</BaseLayout>
+
+<script>
+  // Hide events that have ended since the page was built.
+  const now = Date.now();
+  const items = document.querySelectorAll<HTMLElement>('[data-events] > [data-ends]');
+  let shown = 0;
+  for (const item of items) {
+    if (Date.parse(item.dataset.ends ?? '') <= now) item.hidden = true;
+    else shown += 1;
+  }
+  if (shown === 0) document.querySelector('[data-no-events]')?.classList.remove('hidden');
+</script>
