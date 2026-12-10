@@ -1,0 +1,18 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+---
+
+<BaseLayout title="Page not found" description="This page could not be found.">
+  <div class="mx-auto max-w-(--content-wide) px-(--gutter) py-(--section-space)">
+    <p class="label">Error 404</p>
+    <h1 class="mt-4">Page not found</h1>
+    <p class="text-lede text-ink-muted mt-6 max-w-(--content-prose)">
+      The page you asked for is not here. It may have moved when the site was rebuilt.
+    </p>
+    <p class="mt-10">
+      <a class="btn btn-primary" href="/">
+        Go to the home page
+      </a>
+    </p>
+  </div>
+</BaseLayout>

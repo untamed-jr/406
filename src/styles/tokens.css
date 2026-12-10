@@ -112,6 +112,8 @@
   /* Layout. */
   --gutter: clamp(1.25rem, 4.5vw, 4.25rem);
   --section-space: clamp(3.5rem, 8vw, 7rem);
+  --content-wide: 76rem;
+  --content-prose: 42rem;
 
   /* 3D scene lights only. Never text or UI. */
   --light-candle: #ffd9a0;

@@ -22,11 +22,13 @@
     "verify": "npm run format:check && npm run lint && npm run typecheck && npm run test && npm run build",
     "test:unit": "vitest run tests/unit",
     "test:db": "vitest run tests/db",
+    "test:e2e": "playwright test",
     "lint:sql": "sqlfluff lint supabase/migrations tests/db/supabase-stub.sql"
   },
   "dependencies": {
     "@astrojs/cloudflare": "14.4.11",
     "@astrojs/react": "7.1.10",
+    "@astrojs/sitemap": "3.7.7",
     "@fontsource-variable/cormorant-garamond": "5.3.1",
     "@fontsource-variable/jost": "5.3.1",
     "@supabase/supabase-js": "2.120.0",
@@ -39,8 +41,10 @@
   },
   "devDependencies": {
     "@astrojs/check": "0.9.12",
+    "@axe-core/playwright": "4.14.1",
     "@cloudflare/workers-types": "5.20261208.1",
     "@electric-sql/pglite": "0.6.3",
+    "@playwright/test": "1.63.0",
     "@testing-library/react": "16.3.3",
     "@testing-library/user-event": "14.6.15",
     "@types/react": "19.3.3",
@@ -50,6 +54,7 @@
     "eslint-plugin-jsx-a11y-x": "0.2.1",
     "eslint-plugin-react-hooks": "7.1.1",
     "jsdom": "31.1.0",
+    "playwright-core": "1.63.0",
     "prettier": "3.10.2",
     "prettier-plugin-astro": "1.1.2",
     "prettier-plugin-tailwindcss": "0.8.1",

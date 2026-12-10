@@ -12,7 +12,17 @@ updates:
       lint:
         patterns: ['eslint', 'eslint-*', 'typescript-eslint', 'prettier', 'prettier-*']
       test:
-        patterns: ['vitest', '@vitest/*', '@playwright/*', '@testing-library/*', 'jsdom']
+        # playwright-core must match @playwright/test, or axe gets mismatched types.
+        patterns:
+          [
+            'vitest',
+            '@vitest/*',
+            '@playwright/*',
+            'playwright-core',
+            '@axe-core/*',
+            '@testing-library/*',
+            'jsdom',
+          ]
     ignore:
       # typescript-eslint supports TypeScript <6.1 and @astrojs/check needs ^6.
       - dependency-name: typescript

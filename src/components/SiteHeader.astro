@@ -1,0 +1,61 @@
+---
+import { mainNav, isCurrent } from '../lib/nav';
+
+const pathname = Astro.url.pathname;
+---
+
+<header class="border-rule relative border-b">
+  <div class="mx-auto flex max-w-(--content-wide) items-center justify-between gap-6 px-(--gutter) py-4">
+    <a href="/" class="wordmark" aria-current={pathname === '/' ? 'page' : undefined}>
+      <span class="wordmark-name">Burbank Lodge</span>
+      <span class="label wordmark-number">No. 406</span>
+    </a>
+
+    <nav aria-label="Main">
+      <button
+        type="button"
+        class="menu-button"
+        aria-expanded="false"
+        aria-controls="main-menu"
+        data-menu-button
+      >
+        Menu
+      </button>
+      <ul id="main-menu" class="menu" data-menu>
+        {mainNav.map((link) => (
+          <li>
+            <a
+              href={link.href}
+              class="menu-link"
+              aria-current={isCurrent(link.href, pathname) ? 'page' : undefined}
+            >
+              {link.label}
+            </a>
+          </li>
+        ))}
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<script>
+  // The menu is a plain list of links. On small screens, with JavaScript, a
+  // button shows and hides it; without JavaScript the list is always shown.
+  const button = document.querySelector<HTMLButtonElement>('[data-menu-button]');
+  const menu = document.querySelector<HTMLElement>('[data-menu]');
+  if (button && menu) {
+    const setOpen = (open: boolean) => {
+      button.setAttribute('aria-expanded', String(open));
+      menu.dataset.open = String(open);
+    };
+    button.addEventListener('click', () => {
+      setOpen(button.getAttribute('aria-expanded') !== 'true');
+    });
+    document.addEventListener('keydown', (event) => {
+      if (event.key === 'Escape' && button.getAttribute('aria-expanded') === 'true') {
+        setOpen(false);
+        button.focus();
+      }
+    });
+  }
+</script>

@@ -1,0 +1,62 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { addressLines, business, mapHref } from '../lib/business';
+---
+
+<BaseLayout
+  title="Visit & contact"
+  description="The address, phone number and email of Burbank Lodge No. 406 in Burbank, California."
+>
+  <div class="mx-auto max-w-(--content-wide) px-(--gutter) py-(--section-space)">
+    <p class="label">Visit &amp; contact</p>
+    <h1 class="mt-4">Get in touch</h1>
+    <p class="text-lede text-ink-muted mt-6 max-w-(--content-prose)">
+      Email or call the lodge with any question, whether you are a visiting Mason, a neighbor or
+      curious about Freemasonry.
+    </p>
+
+    <div class="mt-14 grid gap-6 md:grid-cols-3">
+      <section aria-labelledby="address-heading" class="card">
+        <h2 id="address-heading" class="label">
+          Address
+        </h2>
+        <address class="text-lede mt-4 not-italic">
+          {addressLines[0]}
+          <br />
+          {addressLines[1]}
+        </address>
+        <p class="mt-4">
+          <a href={mapHref}>Open in Maps</a>
+        </p>
+      </section>
+
+      <section aria-labelledby="phone-heading" class="card">
+        <h2 id="phone-heading" class="label">
+          Phone
+        </h2>
+        <p class="text-lede mt-4">
+          <a href={business.phone.href}>{business.phone.display}</a>
+        </p>
+      </section>
+
+      <section aria-labelledby="email-heading" class="card">
+        <h2 id="email-heading" class="label">
+          Email
+        </h2>
+        <p class="text-lede mt-4 break-words">
+          <a href={`mailto:${business.email}`}>{business.email}</a>
+        </p>
+      </section>
+    </div>
+
+    <section aria-labelledby="access-heading" class="mt-16 max-w-(--content-prose)">
+      <h2 id="access-heading" class="text-h3">
+        Access and accommodations
+      </h2>
+      <p class="mt-4">
+        If you need an accommodation to visit the lodge or attend an event, let us know by email or
+        phone and we will work out the details with you.
+      </p>
+    </section>
+  </div>
+</BaseLayout>

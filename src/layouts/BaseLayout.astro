@@ -1,0 +1,52 @@
+---
+import '../styles/global.css';
+import SiteHeader from '../components/SiteHeader.astro';
+import SiteFooter from '../components/SiteFooter.astro';
+import { business } from '../lib/business';
+
+type Props = {
+  /** Shown in the browser tab as "<title> · Burbank Lodge No. 406". Leave out on the home page. */
+  title?: string;
+  /** One or two plain sentences for search results and link previews. */
+  description: string;
+  /** The page's surface. Day (parchment) unless the page opens on a dark scene. */
+  surface?: 'day' | 'night';
+};
+
+const { title, description, surface = 'day' } = Astro.props;
+const fullTitle = title ? `${title} · ${business.name}` : business.name;
+const canonical = new URL(Astro.url.pathname, Astro.site);
+const themeClass = surface === 'night' ? 'theme-night' : '';
+const themeColor = surface === 'night' ? '#110c07' : '#f3ede2';
+---
+
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{fullTitle}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonical} />
+    <meta name="theme-color" content={themeColor} />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content={business.name} />
+    <meta property="og:title" content={fullTitle} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    <link rel="sitemap" href="/sitemap-index.xml" />
+    <script is:inline>
+      document.documentElement.classList.add('js');
+    </script>
+    <slot name="head" />
+  </head>
+  <body class:list={[themeClass, 'flex min-h-svh flex-col']}>
+    <a class="skip-link" href="#main">
+      Skip to content
+    </a>
+    <SiteHeader />
+    <main id="main" tabindex="-1" class="flex-1 focus:outline-none">
+      <slot />
+    </main>
+    <SiteFooter />
+  </body>
+</html>
