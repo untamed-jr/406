@@ -19,3 +19,12 @@ as $$
 $$;
 
 grant usage on schema public to anon, authenticated, service_role;
+
+-- Hosted Supabase opens every new table, function and sequence in public to the
+-- API roles by default. Mirror that, so the tests prove the migrations' revokes.
+alter default privileges in schema public
+grant all on tables to anon, authenticated, service_role;
+alter default privileges in schema public
+grant all on functions to anon, authenticated, service_role;
+alter default privileges in schema public
+grant all on sequences to anon, authenticated, service_role;

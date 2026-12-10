@@ -37,6 +37,13 @@ export async function asUser(db: PGliteInterface, id: string | null): Promise<vo
   await db.exec(id ? 'set role authenticated' : 'set role anon');
 }
 
+/** Acts as the Worker with the secret key (service_role bypasses row-level security). */
+export async function asServiceRole(db: PGliteInterface): Promise<void> {
+  await db.exec('reset role');
+  await db.query("select set_config('request.jwt.claim.sub', '', false)");
+  await db.exec('set role service_role');
+}
+
 export async function asSuperuser(db: PGliteInterface): Promise<void> {
   await db.exec('reset role');
   await db.query("select set_config('request.jwt.claim.sub', '', false)");
