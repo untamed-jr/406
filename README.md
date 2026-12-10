@@ -1,8 +1,30 @@
 # Burbank Lodge No. 406
 
+<!-- Build and security -->
+
 [![CI](https://github.com/untamed-jr/406/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/untamed-jr/406/actions/workflows/ci.yml)
 [![CodeQL](https://github.com/untamed-jr/406/actions/workflows/codeql.yml/badge.svg?branch=main)](https://github.com/untamed-jr/406/actions/workflows/codeql.yml)
 [![Deploy](https://github.com/untamed-jr/406/actions/workflows/deploy.yml/badge.svg?branch=main)](https://github.com/untamed-jr/406/actions/workflows/deploy.yml)
+[![Dependabot](https://img.shields.io/badge/dependabot-enabled-025E8C?logo=dependabot&logoColor=white)](.github/dependabot.yml)
+[![Last commit](https://img.shields.io/github/last-commit/untamed-jr/406/main)](https://github.com/untamed-jr/406/commits/main)
+
+<!-- Code quality -->
+
+[![Code style: Prettier](https://img.shields.io/github/package-json/dependency-version/untamed-jr/406/dev/prettier?label=code%20style&logo=prettier&logoColor=white&color=F7B93E)](https://prettier.io)
+[![Linted with ESLint](https://img.shields.io/github/package-json/dependency-version/untamed-jr/406/dev/eslint?label=eslint&logo=eslint&logoColor=white&color=4B32C3)](https://eslint.org)
+[![SQL: SQLFluff](https://img.shields.io/badge/SQL-SQLFluff-2F6DB5)](https://sqlfluff.com)
+[![Tested with Vitest](https://img.shields.io/github/package-json/dependency-version/untamed-jr/406/dev/vitest?label=vitest&logo=vitest&logoColor=white&color=6E9F18)](https://vitest.dev)
+[![TypeScript](https://img.shields.io/github/package-json/dependency-version/untamed-jr/406/dev/typescript?label=typescript&logo=typescript&logoColor=white&color=3178C6)](https://www.typescriptlang.org)
+[![Conventional Commits](https://img.shields.io/badge/commits-conventional-FE5196?logo=conventionalcommits&logoColor=white)](https://www.conventionalcommits.org)
+
+<!-- Stack -->
+
+[![Astro](https://img.shields.io/github/package-json/dependency-version/untamed-jr/406/astro?label=astro&logo=astro&logoColor=white&color=BC52EE)](https://astro.build)
+[![React](https://img.shields.io/github/package-json/dependency-version/untamed-jr/406/react?label=react&logo=react&logoColor=black&color=61DAFB)](https://react.dev)
+[![Tailwind CSS](https://img.shields.io/github/package-json/dependency-version/untamed-jr/406/tailwindcss?label=tailwind&logo=tailwindcss&logoColor=white&color=06B6D4)](https://tailwindcss.com)
+[![Supabase](https://img.shields.io/github/package-json/dependency-version/untamed-jr/406/@supabase/supabase-js?label=supabase-js&logo=supabase&logoColor=white&color=3FCF8E)](https://supabase.com)
+[![Cloudflare Workers](https://img.shields.io/github/package-json/dependency-version/untamed-jr/406/dev/wrangler?label=wrangler&logo=cloudflareworkers&logoColor=white&color=F38020)](https://workers.cloudflare.com)
+[![Node](https://img.shields.io/badge/dynamic/json?url=https%3A%2F%2Fraw.githubusercontent.com%2Funtamed-jr%2F406%2Fmain%2Fpackage.json&query=%24.engines.node&label=node&logo=nodedotjs&logoColor=white&color=5FA04E)](.nvmrc)
 
 The public website and admin dashboard for Burbank Lodge No. 406, Free & Accepted Masons, under the Grand Lodge of California. It replaces the lodge's current template site at [burbankmasons.org](https://burbankmasons.org).
 
@@ -54,7 +76,8 @@ flowchart LR
 
 Every pull request must pass these before it can merge into `main`:
 
-- Formatting, lint and type checks.
+- Formatting: Prettier for TypeScript, JavaScript, Astro, CSS, JSON, YAML and Markdown; SQLFluff for SQL.
+- Lint and type checks: ESLint (with accessibility rules) and the Astro/TypeScript checker.
 - Unit tests, plus database tests that run the real migrations and check each access rule as different users.
 - SQL lint on the migrations.
 - A production build.
@@ -96,6 +119,12 @@ Run every check that CI runs (format, lint, types, tests, build):
 
 ```bash
 npm run verify
+```
+
+Format everything (SQL needs [SQLFluff](https://sqlfluff.com) 4.6.0, `pip install sqlfluff==4.6.0`):
+
+```bash
+npm run format && npm run format:sql
 ```
 
 The site runs without any accounts. Features that need Supabase return a clear "not set up yet" response until it is connected. To connect the lodge's own Supabase and Cloudflare accounts, follow [docs/setup.md](docs/setup.md).
