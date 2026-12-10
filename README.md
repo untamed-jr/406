@@ -62,15 +62,15 @@ flowchart LR
 
 ## Tech stack
 
-| Layer     | Choice                                                  |
-| --------- | ------------------------------------------------------- |
-| Framework | Astro 7, React 19 (dashboard only), TypeScript 6        |
-| Styling   | Tailwind CSS 4, self-hosted open-licence fonts          |
-| Hosting   | Cloudflare Workers                                      |
-| Data      | Supabase (Postgres, Auth)                               |
-| Testing   | Vitest, PGlite (real Postgres in-process for RLS tests) |
-| Quality   | ESLint (with accessibility rules), Prettier, SQLFluff   |
-| CI/CD     | GitHub Actions, CodeQL, Dependabot, actionlint          |
+| Layer     | Choice                                                                     |
+| --------- | -------------------------------------------------------------------------- |
+| Framework | Astro 7, React 19 (dashboard only), TypeScript 6                           |
+| Styling   | Tailwind CSS 4, self-hosted open-licence fonts, [design system](DESIGN.md) |
+| Hosting   | Cloudflare Workers                                                         |
+| Data      | Supabase (Postgres, Auth)                                                  |
+| Testing   | Vitest, PGlite (real Postgres in-process for RLS tests)                    |
+| Quality   | ESLint (with accessibility rules), Prettier, SQLFluff                      |
+| CI/CD     | GitHub Actions, CodeQL, Dependabot, actionlint                             |
 
 ## Quality and safety checks
 
@@ -78,6 +78,7 @@ Every pull request must pass these before it can merge into `main`:
 
 - Formatting: Prettier for TypeScript, JavaScript, Astro, CSS, JSON, YAML and Markdown; SQLFluff for SQL.
 - Lint and type checks: ESLint (with accessibility rules) and the Astro/TypeScript checker.
+- A colour contrast test: every surface in the design system must meet WCAG 2.1 AA.
 - Unit tests, plus database tests that run the real migrations and check each access rule as different users.
 - SQL lint on the migrations.
 - A production build.

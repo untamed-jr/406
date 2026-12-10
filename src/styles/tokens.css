@@ -1,0 +1,119 @@
+/*
+ * Design tokens for Burbank Lodge No. 406. DESIGN.md explains every value.
+ *
+ * Pages use the semantic names (paper, ink, accent...), never the raw palette, so a
+ * section can switch surface with one class: .theme-night or .theme-midnight.
+ * tests/unit/contrast.test.ts checks every surface against WCAG 2.1 AA.
+ */
+
+@theme {
+  /* Raw palette ------------------------------------------------------------ */
+
+  /* Night stone: warm darks (Rann Mahal, Carrara, Plinth). */
+  --color-night-stone: #110c07;
+  --color-coal: #1c150e;
+  --color-ember: #3b3024;
+  --color-cream: #f4ede0;
+  --color-cream-muted: #bfb4a2;
+  --color-gold-ink: #1a1004;
+
+  /* Lodge blue (The Long Light cloth, starry ceiling). */
+  --color-midnight: #0c1330;
+  --color-lodge-blue: #1f2a4d;
+  --color-blue-haze: #3a4a7a;
+
+  /* Gold leaf: the one accent. */
+  --color-gold: #c9a25b;
+  --color-gold-light: #e7c98d;
+  --color-gold-deep: #8a6e3c;
+
+  /* Parchment: light reading surfaces (The Long Light). */
+  --color-parchment: #f3ede2;
+  --color-vellum: #fbf8f2;
+  --color-parchment-rule: #d6cbb8;
+  --color-ink-brown: #2b2620;
+  --color-stone-grey: #5f5547;
+  --color-vellum-ink: #f7f2e8;
+
+  /* Semantic tokens: the default (day) surface ------------------------------ */
+
+  --color-paper: var(--color-parchment);
+  --color-paper-raised: var(--color-vellum);
+  --color-ink: var(--color-ink-brown);
+  --color-ink-muted: var(--color-stone-grey);
+  --color-rule: var(--color-parchment-rule);
+  --color-accent: var(--color-lodge-blue);
+  --color-accent-ink: var(--color-vellum-ink);
+  --color-focus: var(--color-lodge-blue);
+
+  /* Type ------------------------------------------------------------------- */
+
+  --font-display: 'Cormorant Garamond Variable', 'Cormorant Garamond', Georgia, serif;
+  --font-body: 'Jost Variable', 'Jost', 'Helvetica Neue', Arial, sans-serif;
+
+  /* No text below 13px: the 12px utility is removed. */
+  --text-xs: initial;
+  --text-label: 0.8125rem;
+  --text-label--line-height: 1.3;
+  --text-label--letter-spacing: 0.14em;
+  --text-sm: 0.9375rem;
+  --text-sm--line-height: 1.55;
+  --text-base: 1.0625rem;
+  --text-base--line-height: 1.65;
+  --text-lede: 1.25rem;
+  --text-lede--line-height: 1.55;
+  --text-h3: 1.75rem;
+  --text-h3--line-height: 1.1;
+  --text-h2: clamp(2.25rem, 4vw, 3.5rem);
+  --text-h2--line-height: 1;
+  --text-h1: clamp(3.25rem, 7.4vw, 6.5rem);
+  --text-h1--line-height: 0.95;
+
+  /* Shape ------------------------------------------------------------------ */
+
+  --radius-sm: 2px;
+  --radius-md: 4px;
+
+  /* Motion ----------------------------------------------------------------- */
+
+  --ease-soft: cubic-bezier(0.22, 0.61, 0.36, 1);
+  --duration-fast: 160ms;
+  --duration-base: 450ms;
+  --duration-slow: 1100ms;
+}
+
+/* Surfaces ------------------------------------------------------------------ */
+
+/* Hero, Temple film, orbit stage, footer. */
+.theme-night {
+  --color-paper: var(--color-night-stone);
+  --color-paper-raised: var(--color-coal);
+  --color-ink: var(--color-cream);
+  --color-ink-muted: var(--color-cream-muted);
+  --color-rule: var(--color-ember);
+  --color-accent: var(--color-gold);
+  --color-accent-ink: var(--color-gold-ink);
+  --color-focus: var(--color-gold-light);
+}
+
+/* Starry ceiling, 3D tour controls, history books. */
+.theme-midnight {
+  --color-paper: var(--color-midnight);
+  --color-paper-raised: var(--color-lodge-blue);
+  --color-ink: var(--color-cream);
+  --color-ink-muted: var(--color-cream-muted);
+  --color-rule: var(--color-blue-haze);
+  --color-accent: var(--color-gold);
+  --color-accent-ink: var(--color-gold-ink);
+  --color-focus: var(--color-gold-light);
+}
+
+:root {
+  /* Layout. */
+  --gutter: clamp(1.25rem, 4.5vw, 4.25rem);
+  --section-space: clamp(3.5rem, 8vw, 7rem);
+
+  /* 3D scene lights only. Never text or UI. */
+  --light-candle: #ffd9a0;
+  --light-moon: #c9d6ff;
+}
