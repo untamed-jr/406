@@ -5,7 +5,8 @@ import react from '@astrojs/react';
 import tailwindcss from '@tailwindcss/vite';
 
 export default defineConfig({
-  site: process.env.SITE_URL ?? 'https://burbankmasons.org',
+  // An unset GitHub variable arrives as an empty string, so use || rather than ??.
+  site: process.env.SITE_URL || 'https://burbankmasons.org',
   output: 'static',
   // Build-time image processing keeps hosting at $0 (no Cloudflare Images binding).
   adapter: cloudflare({ imageService: 'compile' }),
