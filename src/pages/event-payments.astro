@@ -1,0 +1,39 @@
+---
+import LegalLayout from '../layouts/LegalLayout.astro';
+import { business } from '../lib/business';
+---
+
+<LegalLayout
+  title="Event payments and refunds"
+  description="How paying for a Burbank Lodge No. 406 event works: cash or check at the door, full prices, and refunds if an event is canceled."
+>
+  <h2>How to pay</h2>
+  <p>
+    The lodge does not take payments online. When an event has a cost, you pay in cash or by check
+    at the door.
+  </p>
+
+  <h2>Prices</h2>
+  <p>
+    The price shown for an event is the full price per person. There are no added fees at the door.
+  </p>
+
+  <h2>If the lodge cancels an event</h2>
+  <p>
+    If you have not paid, you owe nothing. If you paid the lodge in advance and the lodge cancels
+    the event, we refund you in full, in the same way you paid where we can. If the event moves to a
+    new date, you can keep your place or ask for a refund.
+  </p>
+
+  <h2>If you can't come</h2>
+  <p>
+    If you paid in advance and can no longer attend, contact the lodge before the event and we will
+    do our best to help.
+  </p>
+
+  <h2>Questions</h2>
+  <p>
+    Email <a href={`mailto:${business.email}`}>{business.email}</a> or call{' '}
+    <a href={business.phone.href}>{business.phone.display}</a>.
+  </p>
+</LegalLayout>

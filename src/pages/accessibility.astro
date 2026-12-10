@@ -1,0 +1,56 @@
+---
+import LegalLayout from '../layouts/LegalLayout.astro';
+import { business } from '../lib/business';
+---
+
+<LegalLayout
+  title="Accessibility"
+  description="How Burbank Lodge No. 406 works to make its website and events accessible, and how to ask for help or an accommodation."
+>
+  <p>The lodge wants everyone to be able to use this website and take part in its public events.</p>
+
+  <h2>Our goal</h2>
+  <p>
+    We aim for the site to meet the Web Content Accessibility Guidelines (WCAG) 2.1 at level AA.
+  </p>
+
+  <h2>What we do</h2>
+  <ul>
+    <li>
+      Before any change goes live, automated tests check every public page for accessibility
+      problems on desktop and phone screen sizes.
+    </li>
+    <li>Text and controls meet WCAG contrast levels, which our tests check for every color.</li>
+    <li>
+      Every page works with a keyboard alone, with a visible focus outline and a “skip to content”
+      link.
+    </li>
+    <li>Images have text alternatives, and the site respects your reduced-motion setting.</li>
+  </ul>
+
+  <h2>Known limitations</h2>
+  <ul>
+    <li>Event flyers are images. Everything on a flyer is also written out on the events page.</li>
+    <li>
+      Automated tests cannot find every problem, and the site has not yet had a full manual review
+      with a screen reader. That review is planned.
+    </li>
+  </ul>
+
+  <h2>Ask for help</h2>
+  <p>
+    If something on the site doesn't work for you, or you need information in another format, email
+    <a href={`mailto:${business.email}`}>{business.email}</a> or call{' '}
+    <a href={business.phone.href}>{business.phone.display}</a>. Tell us the page and the problem. We
+    aim to reply within five business days.
+  </p>
+
+  <h2>Events</h2>
+  <p>
+    If you need an accommodation to attend a public event, let us know ahead of time and we will
+    work with you on it.
+  </p>
+
+  <h2>Review</h2>
+  <p>This statement was last reviewed on the date shown above.</p>
+</LegalLayout>

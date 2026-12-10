@@ -1,0 +1,104 @@
+---
+import LegalLayout from '../layouts/LegalLayout.astro';
+import { addressLines, business } from '../lib/business';
+---
+
+<LegalLayout
+  title="Privacy policy"
+  description="What information the Burbank Lodge No. 406 website collects, why, who it is shared with and how to reach us."
+>
+  <p>
+    This policy explains what information {business.name} (“the lodge”, “we”) collects through this
+    website and what we do with it.
+  </p>
+
+  <h2>What we collect</h2>
+  <ul>
+    <li>
+      <strong class="font-medium">Visiting the site.</strong> The public pages have no forms and no
+      sign-up. We do not ask for your name, email address or any other personal information.
+    </li>
+    <li>
+      <strong class="font-medium">Technical information.</strong> Like every website, this one
+      receives technical details from your browser so it can send you the page: your IP address,
+      browser type, the page you asked for and the time. Our hosting provider may record these in
+      logs, which are kept for a short time to run the site, fix problems and protect it from abuse.
+      We do not use them to identify you.
+    </li>
+    <li>
+      <strong class="font-medium">When you contact us.</strong> If you email or call the lodge, we
+      receive what you choose to send, such as your name, email address, phone number and message.
+      We use it only to reply to you.
+    </li>
+  </ul>
+
+  <h2>Cookies and tracking</h2>
+  <p>
+    This site sets no cookies and stores nothing in your browser. It has no advertising, no
+    analytics and no social media widgets. Its fonts and images are served from the site itself, so
+    visiting a page sends no information to other companies. See the{' '}
+    <a href="/cookies/">cookie policy</a>.
+  </p>
+
+  <h2>Who we share information with</h2>
+  <p>
+    We do not sell personal information, and we do not share it with anyone for their own marketing.
+    Information is handled by these service providers only to run the site and the lodge's email:
+  </p>
+  <ul>
+    <li>Cloudflare, which hosts the website</li>
+    <li>the lodge's email provider, which holds messages you send us</li>
+  </ul>
+  <p>We may also disclose information when the law requires it.</p>
+
+  <h2>Links to other sites</h2>
+  <p>
+    Some links, such as “Open in Maps”, take you to other websites. Those sites have their own
+    privacy policies, and what they collect is up to them. Nothing from those sites loads until you
+    follow the link.
+  </p>
+
+  <h2>Do Not Track</h2>
+  <p>
+    We do not track visitors over time or across other websites, and we do not allow other companies
+    to do so through this site. Because there is no tracking to turn off, the site works the same
+    way whether or not your browser sends a Do Not Track signal.
+  </p>
+
+  <h2>Children</h2>
+  <p>
+    This site is not directed at children, and we do not knowingly collect personal information from
+    children under 13.
+  </p>
+
+  <h2>Security</h2>
+  <p>
+    We use reasonable measures to protect the information we hold, such as encrypted connections
+    (HTTPS) and limiting who can see it.
+  </p>
+
+  <h2>Seeing or correcting your information</h2>
+  <p>
+    To ask what information the lodge holds about you, or to have it corrected or deleted, email{' '}
+    <a href={`mailto:${business.email}`}>{business.email}</a>.
+  </p>
+
+  <h2>Changes to this policy</h2>
+  <p>
+    When we change this policy, we post the new version here with a new “last updated” date. If a
+    change is significant, we say so at the top of this page.
+  </p>
+
+  <h2>Contact</h2>
+  <p>
+    {business.name}
+    <br />
+    {addressLines[0]}
+    <br />
+    {addressLines[1]}
+    <br />
+    <a href={`mailto:${business.email}`}>{business.email}</a>
+    <br />
+    <a href={business.phone.href}>{business.phone.display}</a>
+  </p>
+</LegalLayout>
