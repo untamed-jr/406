@@ -13,6 +13,10 @@ updates:
         patterns: ['eslint', 'eslint-*', 'typescript-eslint', 'prettier', 'prettier-*']
       test:
         patterns: ['vitest', '@vitest/*', '@playwright/*', '@testing-library/*', 'jsdom']
+    ignore:
+      # typescript-eslint supports TypeScript <6.1 and @astrojs/check needs ^6.
+      - dependency-name: typescript
+        update-types: ['version-update:semver-major', 'version-update:semver-minor']
     commit-message:
       prefix: 'chore(deps)'
   - package-ecosystem: github-actions
@@ -20,5 +24,9 @@ updates:
     schedule:
       interval: weekly
       day: monday
+    groups:
+      # One PR per week, so the CodeQL init and analyze steps always move together.
+      actions:
+        patterns: ['*']
     commit-message:
       prefix: 'ci(deps)'
