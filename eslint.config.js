@@ -21,4 +21,23 @@ export default defineConfig(
       ],
     },
   },
+  {
+    // Server modules can hold the Supabase secret key. Only the Worker and API
+    // routes may import them; browser code calls the /api endpoints instead.
+    files: ['src/**/*.{ts,tsx,astro}'],
+    ignores: ['src/server/**', 'src/pages/api/**', 'src/worker.ts'],
+    rules: {
+      'no-restricted-imports': [
+        'error',
+        {
+          patterns: [
+            {
+              group: ['**/server/**', 'cloudflare:workers'],
+              message: 'Server-only. Browser code calls the /api endpoints instead.',
+            },
+          ],
+        },
+      ],
+    },
+  },
 );
