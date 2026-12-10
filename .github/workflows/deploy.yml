@@ -1,0 +1,113 @@
+name: Deploy
+
+# On every push to main: apply new database migrations, then deploy the Worker.
+# Each job skips with a notice until its accounts are set up (see docs/setup.md),
+# so this stays green before the lodge's Supabase and Cloudflare accounts exist.
+#
+# Secrets are passed only to the step that uses them, never to `npm ci`, so a
+# dependency's install script can't read them.
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: deploy
+  cancel-in-progress: false
+
+jobs:
+  migrate:
+    name: Database migrations
+    runs-on: ubuntu-latest
+    environment: preview
+    steps:
+      - name: Check Supabase setup
+        id: setup
+        env:
+          HAS_TOKEN: ${{ secrets.SUPABASE_ACCESS_TOKEN != '' }}
+          HAS_PASSWORD: ${{ secrets.SUPABASE_DB_PASSWORD != '' }}
+          PROJECT_REF: ${{ vars.SUPABASE_PROJECT_REF }}
+        run: |
+          if [ "$HAS_TOKEN" = true ] && [ "$HAS_PASSWORD" = true ] && [ -n "$PROJECT_REF" ]; then
+            echo "ready=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "::notice title=Migrations skipped::Supabase is not set up yet. See docs/setup.md."
+          fi
+      - if: steps.setup.outputs.ready == 'true'
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Apply new migrations
+        if: steps.setup.outputs.ready == 'true'
+        env:
+          SUPABASE_ACCESS_TOKEN: ${{ secrets.SUPABASE_ACCESS_TOKEN }}
+          SUPABASE_DB_PASSWORD: ${{ secrets.SUPABASE_DB_PASSWORD }}
+          PROJECT_REF: ${{ vars.SUPABASE_PROJECT_REF }}
+        run: >-
+          npx --yes supabase@3.6.0 db push
+          --remote="$PROJECT_REF"
+          --password "$SUPABASE_DB_PASSWORD"
+          --yes
+
+  deploy:
+    name: Deploy Worker
+    needs: migrate
+    runs-on: ubuntu-latest
+    environment: preview
+    env:
+      # Public values: read at build time (pages, browser bundle) and passed to
+      # the Worker at runtime (invite links, keep-alive).
+      SITE_URL: ${{ vars.SITE_URL }}
+      PUBLIC_SUPABASE_URL: ${{ vars.PUBLIC_SUPABASE_URL }}
+      PUBLIC_SUPABASE_PUBLISHABLE_KEY: ${{ vars.PUBLIC_SUPABASE_PUBLISHABLE_KEY }}
+    steps:
+      - name: Check Cloudflare setup
+        id: setup
+        env:
+          HAS_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN != '' }}
+          ACCOUNT_ID: ${{ vars.CLOUDFLARE_ACCOUNT_ID }}
+        run: |
+          if [ "$HAS_TOKEN" = true ] && [ -n "$ACCOUNT_ID" ]; then
+            echo "ready=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "::notice title=Deploy skipped::Cloudflare is not set up yet. See docs/setup.md."
+          fi
+      - if: steps.setup.outputs.ready == 'true'
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - if: steps.setup.outputs.ready == 'true'
+        uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+      - if: steps.setup.outputs.ready == 'true'
+        run: npm ci
+      - name: Build
+        if: steps.setup.outputs.ready == 'true'
+        run: npm run build
+      - name: Check the build for secrets
+        if: steps.setup.outputs.ready == 'true'
+        run: node scripts/privacy-check.ts --dist
+      - name: Deploy
+        if: steps.setup.outputs.ready == 'true'
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ vars.CLOUDFLARE_ACCOUNT_ID }}
+          SUPABASE_SECRET_KEY: ${{ secrets.SUPABASE_SECRET_KEY }}
+        run: |
+          args=()
+          for name in SITE_URL PUBLIC_SUPABASE_URL PUBLIC_SUPABASE_PUBLISHABLE_KEY; do
+            if [ -n "${!name}" ]; then args+=(--var "$name:${!name}"); fi
+          done
+          if [ -n "$SUPABASE_SECRET_KEY" ]; then
+            secrets="$RUNNER_TEMP/worker-secrets.json"
+            trap 'rm -f "$secrets"' EXIT
+            jq -n '{SUPABASE_SECRET_KEY: env.SUPABASE_SECRET_KEY}' > "$secrets"
+            args+=(--secrets-file "$secrets")
+          fi
+          npx wrangler deploy "${args[@]}"
