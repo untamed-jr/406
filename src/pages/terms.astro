@@ -1,0 +1,62 @@
+---
+import LegalLayout from '../layouts/LegalLayout.astro';
+import { business } from '../lib/business';
+---
+
+<LegalLayout
+  title="Terms of use"
+  description="The terms for using the Burbank Lodge No. 406 website."
+>
+  <p>
+    This website is run by {business.name}, a lodge of {business.affiliation} in Burbank,
+    California. By using it, you agree to these terms.
+  </p>
+
+  <h2>Using the site</h2>
+  <p>
+    You are welcome to read and share the site's pages. Please don't try to disrupt the site, get
+    into parts of it you are not authorized to use, or use it to send spam.
+  </p>
+
+  <h2>Content</h2>
+  <p>
+    The text, design and images on this site belong to the lodge or are used with permission. You
+    may link to any page and quote short passages with credit. Please ask before reusing anything
+    else. The square and compasses is a symbol of Freemasonry and is used here as the lodge's
+    emblem.
+  </p>
+
+  <h2>Event information</h2>
+  <p>
+    We keep event details as accurate as we can, but dates, times and prices can change. If you are
+    unsure, call or email the lodge before you come. See{' '}
+    <a href="/event-payments/">event payments and refunds</a> for how paying for an event works.
+  </p>
+
+  <h2>Links to other sites</h2>
+  <p>
+    The site links to other websites, such as map services. We are not responsible for their content
+    or their privacy practices.
+  </p>
+
+  <h2>No warranty</h2>
+  <p>
+    The site is provided as it is. To the extent the law allows, the lodge is not liable for losses
+    that come from using the site or relying on its content. Nothing in these terms limits any right
+    you have under the law that cannot be limited.
+  </p>
+
+  <h2>Privacy</h2>
+  <p>
+    The <a href="/privacy/">privacy policy</a> explains how we handle information.
+  </p>
+
+  <h2>Governing law</h2>
+  <p>These terms are governed by the laws of the State of California.</p>
+
+  <h2>Changes</h2>
+  <p>
+    We may update these terms. The “last updated” date above shows when they last changed.
+    Questions: <a href={`mailto:${business.email}`}>{business.email}</a>.
+  </p>
+</LegalLayout>

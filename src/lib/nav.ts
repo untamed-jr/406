@@ -9,7 +9,14 @@ export const mainNav: readonly NavLink[] = [
 ];
 
 /** Footer links to the site's policies. */
-export const legalNav: readonly NavLink[] = [];
+export const legalNav: readonly NavLink[] = [
+  { href: '/privacy/', label: 'Privacy policy' },
+  { href: '/terms/', label: 'Terms of use' },
+  { href: '/cookies/', label: 'Cookies' },
+  { href: '/accessibility/', label: 'Accessibility' },
+  { href: '/event-payments/', label: 'Event payments' },
+  { href: '/photo-policy/', label: 'Photo policy' },
+];
 
 export function isCurrent(href: string, pathname: string): boolean {
   const path = pathname.endsWith('/') ? pathname : `${pathname}/`;

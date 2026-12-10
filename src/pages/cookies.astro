@@ -1,0 +1,45 @@
+---
+import LegalLayout from '../layouts/LegalLayout.astro';
+import { business } from '../lib/business';
+---
+
+<LegalLayout
+  title="Cookie policy"
+  description="The Burbank Lodge No. 406 website sets no cookies and stores nothing in your browser."
+>
+  <p>
+    Cookies are small files a website stores in your browser. Websites also use similar tools, such
+    as local storage, to remember things about you.
+  </p>
+
+  <h2>What this site stores</h2>
+  <p>
+    Nothing. The public pages of this site set no cookies and store nothing in your browser's local
+    or session storage. Because of that, there is nothing to accept or decline, and the site shows
+    no cookie banner.
+  </p>
+
+  <h2>Other companies</h2>
+  <p>
+    The site has no advertising, analytics, social media buttons or embedded content from other
+    websites. Its fonts are served from the site itself. No other company can set cookies through
+    it.
+  </p>
+  <p>
+    Links to other websites, such as “Open in Maps”, take you to that website. It may set its own
+    cookies once you are there.
+  </p>
+
+  <h2>How we check</h2>
+  <p>
+    Before any change to the site goes live, automated tests open every public page and fail if a
+    cookie is set, anything is stored in the browser or a request goes to another website.
+  </p>
+
+  <h2>If this changes</h2>
+  <p>
+    If we ever add something that stores information in your browser, we will update this page and
+    the <a href="/privacy/">privacy policy</a> first. Questions:{' '}
+    <a href={`mailto:${business.email}`}>{business.email}</a>.
+  </p>
+</LegalLayout>

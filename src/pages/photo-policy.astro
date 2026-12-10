@@ -1,0 +1,42 @@
+---
+import LegalLayout from '../layouts/LegalLayout.astro';
+import { business } from '../lib/business';
+---
+
+<LegalLayout
+  title="Photo policy"
+  description="How Burbank Lodge No. 406 takes and publishes photos at its events, and how to ask for a photo to be removed."
+>
+  <h2>At events</h2>
+  <p>
+    Photos may be taken at the lodge's public events. If you would rather not be photographed, tell
+    the photographer or any member of the lodge.
+  </p>
+
+  <h2>What we publish on this website</h2>
+  <ul>
+    <li>An officer of the lodge approves every photo before it goes on this website.</li>
+    <li>We never publish a child's name with a photo.</li>
+    <li>
+      We publish photos of children only with a parent's or guardian's permission, and we remove
+      location data from photos before they go on this website.
+    </li>
+    <li>
+      Members who have asked in writing not to have their name or photo published are left out.
+    </li>
+  </ul>
+
+  <h2>Removing a photo</h2>
+  <p>
+    To ask for a photo of you or your child to be removed, email{' '}
+    <a href={`mailto:${business.email}`}>{business.email}</a> with the page and a description of the
+    photo. We will remove it from this website as soon as we can, and from the lodge's social media
+    accounts where possible. Copies others have already shared may be outside our control.
+  </p>
+
+  <h2>Who owns the photos</h2>
+  <p>
+    Photos are used with the photographer's permission. Please don't reuse them without asking the
+    lodge.
+  </p>
+</LegalLayout>

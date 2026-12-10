@@ -255,4 +255,24 @@
     list-style: disc;
     padding-left: 1.5rem;
   }
+
+  /* Policy pages: plain headings and lists from the page's own HTML. */
+  .legal-body h2 {
+    margin-top: 2.75rem;
+    font-size: var(--text-h3);
+    line-height: var(--text-h3--line-height);
+  }
+  .legal-body > * + * {
+    margin-top: 1em;
+  }
+  .legal-body h2 + * {
+    margin-top: 0.75rem;
+  }
+  .legal-body ul {
+    list-style: disc;
+    padding-left: 1.5rem;
+  }
+  .legal-body li + li {
+    margin-top: 0.5em;
+  }
 }

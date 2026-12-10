@@ -1,0 +1,28 @@
+---
+import BaseLayout from './BaseLayout.astro';
+import { formatDate } from '../lib/event-time';
+import { legalDraft, legalUpdated } from '../lib/legal';
+
+type Props = { title: string; description: string };
+const { title, description } = Astro.props;
+const updated = formatDate(legalUpdated).replace(/^\w+, /, '');
+---
+
+<BaseLayout title={title} description={description}>
+  <article class="legal mx-auto max-w-(--content-wide) px-(--gutter) py-(--section-space)">
+    <p class="label">Policies</p>
+    <h1 class="mt-4">{title}</h1>
+    <p class="text-ink-muted mt-6">
+      Last updated <time datetime={legalUpdated.toISOString().slice(0, 10)}>{updated}</time>
+    </p>
+    {legalDraft && (
+      <p class="card mt-6 max-w-(--content-prose)">
+        <strong class="font-medium">Draft, pending review.</strong> This page describes how the site
+        works today. The lodge is having it reviewed and may update it.
+      </p>
+    )}
+    <div class="legal-body mt-12 max-w-(--content-prose)">
+      <slot />
+    </div>
+  </article>
+</BaseLayout>
