@@ -1,0 +1,10 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "burbank-lodge-406",
+  "main": "src/worker.ts",
+  "compatibility_date": "2026-12-01",
+  "assets": { "directory": "./dist", "binding": "ASSETS" },
+  // Daily at 09:17 UTC: keeps the free Supabase project from pausing.
+  "triggers": { "crons": ["17 9 * * *"] },
+  "observability": { "enabled": true },
+}
