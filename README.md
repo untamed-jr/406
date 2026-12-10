@@ -95,6 +95,7 @@ All third-party GitHub Actions are pinned to a commit SHA.
 ```text
 src/
   pages/          Site pages and API routes (/api/health, /api/admin/*)
+  content/        Public events and their flyers (see docs/adding-events.md)
   layouts/        The page layout: head tags, header, footer
   components/     Site header and footer
   server/         Server-only code: user management, Supabase admin client, keep-alive
@@ -107,7 +108,7 @@ tests/
   db/             Database and row-level security tests (PGlite)
   e2e/            Browser tests (Playwright and axe)
 scripts/          Privacy scanner
-docs/             Setup guide
+docs/             Setup guide, adding events
 ```
 
 ## Running it locally

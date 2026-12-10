@@ -78,3 +78,13 @@ test('robots.txt points to the sitemap and keeps the dashboard out', async ({ re
   expect(body).toContain('Disallow: /admin/');
   expect(body).toMatch(/Sitemap: https?:\/\/\S+\/sitemap-index\.xml/);
 });
+
+test('the events page says so when no public event is posted', async ({ page }) => {
+  await page.goto('/events/');
+  const empty = page.getByText('No public events are posted right now.');
+  if ((await page.locator('[data-events] > li:not([hidden])').count()) === 0) {
+    await expect(empty).toBeVisible();
+  } else {
+    await expect(empty).toBeHidden();
+  }
+});

@@ -1,0 +1,58 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { business } from '../lib/business';
+---
+
+<BaseLayout
+  title="About"
+  description="What Freemasonry is, what the rough and perfect ashlars stand for, and how Burbank Lodge No. 406 began in 1909."
+>
+  <article class="mx-auto max-w-(--content-wide) px-(--gutter) py-(--section-space)">
+    <p class="label">About</p>
+    <h1 class="mt-4">About the lodge</h1>
+    <p class="text-lede text-ink-muted mt-6 max-w-(--content-prose)">
+      {business.name} is a lodge of {business.affiliation} under the {business.grandLodge}. It has
+      met in Burbank since {business.founded}.
+    </p>
+
+    <div class="mt-16 grid gap-16 md:grid-cols-2 md:gap-x-20">
+      <section aria-labelledby="what-heading">
+        <h2 id="what-heading" class="text-h3">
+          What Freemasonry is
+        </h2>
+        <p class="mt-4">
+          Freemasonry is a fraternity of men. Its members meet in lodges to learn its lessons, to
+          help one another and to serve their community. It teaches through symbols taken from the
+          stonemason's craft: the square, the compasses, the level and the stone itself.
+        </p>
+        <p class="mt-4">
+          Masons describe their aims as brotherly love, relief and truth. Freemasonry is not a
+          religion and takes no part in politics. Members of many faiths meet in the same lodge.
+        </p>
+      </section>
+
+      <section aria-labelledby="ashlar-heading">
+        <h2 id="ashlar-heading" class="text-h3">
+          From rough to perfect ashlar
+        </h2>
+        <p class="mt-4">
+          An ashlar is a block of building stone. Masons use two of them as symbols. The rough
+          ashlar is the stone as it comes from the quarry. The perfect ashlar is the same stone
+          squared and smoothed, ready to take its place in the building.
+        </p>
+        <p class="mt-4">Together they stand for a man as he is and the man he works to become.</p>
+      </section>
+
+      <section aria-labelledby="history-heading" class="md:col-span-2 md:max-w-(--content-prose)">
+        <h2 id="history-heading" class="text-h3">
+          How the lodge began
+        </h2>
+        <p class="mt-4">
+          Burbank's Masons first met to plan a lodge in 1908, when the town had fewer than 400
+          residents. The Grand Lodge granted a dispensation on June 28, 1909, and the new lodge held
+          its first meeting under it on July 1, 1909.
+        </p>
+      </section>
+    </div>
+  </article>
+</BaseLayout>
