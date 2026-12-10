@@ -18,7 +18,10 @@
     "format:check": "prettier --check .",
     "test": "vitest run",
     "test:watch": "vitest",
-    "verify": "npm run format:check && npm run lint && npm run typecheck && npm run test && npm run build"
+    "verify": "npm run format:check && npm run lint && npm run typecheck && npm run test && npm run build",
+    "test:unit": "vitest run tests/unit",
+    "test:db": "vitest run tests/db",
+    "lint:sql": "sqlfluff lint supabase/migrations tests/db/supabase-stub.sql"
   },
   "dependencies": {
     "@astrojs/cloudflare": "14.4.11",
@@ -32,6 +35,7 @@
   "devDependencies": {
     "@astrojs/check": "0.9.12",
     "@cloudflare/workers-types": "5.20261208.1",
+    "@electric-sql/pglite": "0.6.3",
     "@testing-library/react": "16.3.3",
     "@testing-library/user-event": "14.6.15",
     "@types/react": "19.3.3",
