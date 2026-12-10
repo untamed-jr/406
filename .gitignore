@@ -1,0 +1,29 @@
+# Private planning: names and internal details. Never commit.
+.private/
+
+# Dependencies and build output
+node_modules/
+dist/
+.astro/
+.wrangler/
+
+# Environment and secrets
+.env
+.env.*
+!.env.example
+.dev.vars
+.dev.vars.*
+
+# Test and tooling output
+coverage/
+test-results/
+playwright-report/
+blob-report/
+.lighthouseci/
+
+# Editors and OS
+.DS_Store
+Thumbs.db
+.vscode/*
+!.vscode/extensions.json
+.idea/
