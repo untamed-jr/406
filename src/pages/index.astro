@@ -1,5 +1,7 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
+import FilmChapter from '../components/FilmChapter.astro';
+import TempleFilm from '../components/TempleFilm.astro';
 import { addressLines, business, mapHref } from '../lib/business';
 
 const organization = {
@@ -26,22 +28,60 @@ const organization = {
   description="Burbank Lodge No. 406 is a lodge of Free & Accepted Masons that has met in Burbank, California, since 1909."
 >
   <script type="application/ld+json" slot="head" set:html={JSON.stringify(organization)} />
-  <section class="mx-auto flex min-h-[78svh] max-w-(--content-wide) flex-col justify-center px-(--gutter) py-(--section-space)">
-    <p class="label text-accent!">{business.affiliation} · Burbank, California</p>
-    <h1 class="mt-5">
-      Burbank <em>Lodge</em>
-      <br />
-      No. 406
-    </h1>
-    <p class="text-lede text-ink-muted mt-6 max-w-[40ch]">
-      A lodge of Freemasons meeting in Burbank since {business.founded}.
-    </p>
-    <div class="mt-10 flex flex-wrap gap-4">
-      <a class="btn btn-primary" href="/contact/">
-        Plan a visit
-      </a>
-    </div>
-  </section>
+  <TempleFilm>
+    <FilmChapter>
+      <p class="label text-accent!">{business.affiliation} · Burbank, California</p>
+      <h1 class="mt-5">
+        Burbank <em>Lodge</em>
+        <br />
+        No. 406
+      </h1>
+      <p class="text-lede text-ink-muted mt-6 max-w-[40ch]">
+        A lodge of Freemasons meeting in Burbank since {business.founded}.
+      </p>
+    </FilmChapter>
+
+    <FilmChapter side="end">
+      <p class="label text-accent!">Since {business.founded}</p>
+      <h2 class="mt-3">How the lodge began</h2>
+      <p class="text-ink-muted mt-5">
+        Burbank's Masons first met to plan a lodge in 1908, when the town had fewer than 400
+        residents. The Grand Lodge granted a dispensation on June 28, 1909.
+      </p>
+      <p class="mt-6">
+        <a href="/about/">Read about the lodge</a>
+      </p>
+    </FilmChapter>
+
+    <FilmChapter>
+      <p class="label text-accent!">Freemasonry</p>
+      <h2 class="mt-3">Brotherly love, relief and truth</h2>
+      <p class="text-ink-muted mt-5">
+        Freemasonry is a fraternity of men. Its members meet in lodges to learn its lessons, to help
+        one another and to serve their community.
+      </p>
+      <p class="mt-6">
+        <a href="/about/">What Freemasonry is</a>
+      </p>
+    </FilmChapter>
+
+    <FilmChapter side="end">
+      <p class="label text-accent!">Visit</p>
+      <h2 class="mt-3">Visit the lodge</h2>
+      <p class="text-ink-muted mt-5">
+        Lodge meetings are for Masons. Events open to everyone are listed on the{' '}
+        <a href="/events/">events page</a>.
+      </p>
+      <div class="mt-8 flex flex-wrap gap-4">
+        <a class="btn btn-primary" href="/contact/">
+          Plan a visit
+        </a>
+        <a class="btn btn-secondary" href="/calendar/">
+          See the calendar
+        </a>
+      </div>
+    </FilmChapter>
+  </TempleFilm>
 
   <section aria-labelledby="visit-heading" class="border-rule border-t">
     <div class="mx-auto grid max-w-(--content-wide) gap-10 px-(--gutter) py-(--section-space) md:grid-cols-2">
