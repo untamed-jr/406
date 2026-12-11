@@ -1,0 +1,68 @@
+---
+import { getCollection } from 'astro:content';
+import { Image } from 'astro:assets';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { formatDate, recapped } from '../../lib/event-time';
+
+const events = recapped(
+  (await getCollection('events')).map((entry) => entry.data),
+  new Date(),
+);
+---
+
+<BaseLayout
+  title="Past events"
+  description="Short recaps, with photos, of public events Burbank Lodge No. 406 has held."
+>
+  <div class="mx-auto max-w-(--content-wide) px-(--gutter) py-(--section-space)">
+    <p class="label">
+      <a href="/events/">Events</a>
+    </p>
+    <h1 class="mt-4">Past events</h1>
+    <p class="text-lede text-ink-muted mt-6 max-w-(--content-prose)">
+      A look back at public events the lodge has held.
+    </p>
+
+    {events.length > 0 ? (
+      <ol class="mt-14 grid gap-16" data-recaps>
+        {events.map((event) => (
+          <li>
+            <article class="max-w-(--content-prose)">
+              <p class="label">
+                <time datetime={event.start.toISOString()}>{formatDate(event.start)}</time>
+              </p>
+              <h2 class="text-h3 mt-2">{event.title}</h2>
+              <p class="mt-4">{event.recap}</p>
+            </article>
+            {event.photos && event.photos.length > 0 && (
+              <ul
+                class="mt-8 grid grid-cols-2 gap-4 md:grid-cols-3"
+                aria-label={`Photos from ${event.title}`}
+              >
+                {event.photos.map((photo) => (
+                  <li>
+                    <Image
+                      src={photo.src}
+                      alt={photo.alt}
+                      width={640}
+                      class="border-rule aspect-[4/3] h-auto w-full rounded-(--radius-sm) border object-cover"
+                    />
+                  </li>
+                ))}
+              </ul>
+            )}
+          </li>
+        ))}
+      </ol>
+    ) : (
+      <p class="mt-14 max-w-(--content-prose)" data-no-recaps>
+        Recaps of the lodge's public events will appear here after they take place. See the{' '}
+        <a href="/events/">upcoming events</a>.
+      </p>
+    )}
+
+    <p class="text-ink-muted mt-16 max-w-(--content-prose) text-sm">
+      Photos are published under the lodge's <a href="/photo-policy/">photo policy</a>.
+    </p>
+  </div>
+</BaseLayout>

@@ -17,6 +17,16 @@ export function upcoming<T extends Timed>(events: readonly T[], now: Date): T[] 
     .toSorted((a, b) => a.start.getTime() - b.start.getTime());
 }
 
+/** Events that are over and have a recap written, newest first. */
+export function recapped<T extends Timed & { recap?: string | undefined }>(
+  events: readonly T[],
+  now: Date,
+): T[] {
+  return events
+    .filter((event) => event.recap && endsAt(event).getTime() <= now.getTime())
+    .toSorted((a, b) => b.start.getTime() - a.start.getTime());
+}
+
 const dateFormat = new Intl.DateTimeFormat('en-US', {
   timeZone: business.timeZone,
   weekday: 'long',
