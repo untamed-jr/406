@@ -1,0 +1,161 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+---
+
+<BaseLayout
+  title="Tour the lodge room"
+  surface="night"
+  description="Look around the lodge room of Burbank Lodge No. 406 in 3D. The viewer downloads only when you ask for it."
+>
+  <section class="mx-auto max-w-(--content-wide) px-(--gutter) py-(--section-space)">
+    <p class="label text-accent!">Tour</p>
+    <h1 class="mt-3">The lodge room</h1>
+    <p class="text-lede text-ink-muted mt-5 max-w-[46ch]">
+      Look around the room where the lodge meets, from the altar at its centre to the East.
+    </p>
+  </section>
+
+  <section aria-label="3D tour" class="theme-midnight border-rule border-t" data-tour>
+    <div class="mx-auto max-w-(--content-wide) px-(--gutter) py-(--section-space)">
+      <div class="tour-stage">
+        {/* The view takes its own keys (arrows, plus, minus), which is what
+             role="application" tells screen readers. The lint rule counts
+             application as non-interactive, but for this view it is right. */}
+        {/* eslint-disable astro/jsx-a11y/no-interactive-element-to-noninteractive-role */}
+        <canvas
+          class="tour-canvas"
+          tabindex="0"
+          role="application"
+          aria-label="3D view of the lodge room"
+          aria-describedby="tour-help"
+          hidden
+          data-tour-canvas
+        ></canvas>
+        {/* eslint-enable astro/jsx-a11y/no-interactive-element-to-noninteractive-role */}
+
+        <div class="tour-start" data-tour-start-panel>
+          <p class="text-ink-muted max-w-[40ch]">
+            The 3D view downloads only when you ask for it, so the rest of the site stays light.
+          </p>
+          <button type="button" class="btn btn-primary mt-6" data-tour-start>
+            Load the 3D view
+          </button>
+          <noscript>
+            <p class="text-ink-muted mt-6">The 3D view needs JavaScript.</p>
+          </noscript>
+        </div>
+      </div>
+
+      <div class="mt-5 flex flex-wrap items-start justify-between gap-x-8 gap-y-4">
+        <p id="tour-help" class="text-ink-muted max-w-[52ch] text-sm">
+          Drag to look around. With the keyboard, select the view, then use the arrow keys to turn
+          and the plus and minus keys to move closer or farther.
+        </p>
+        <div class="flex flex-wrap gap-2" hidden data-tour-controls>
+          <button type="button" class="btn btn-secondary tour-button" data-nudge="yaw:-0.3">
+            Turn left
+          </button>
+          <button type="button" class="btn btn-secondary tour-button" data-nudge="yaw:0.3">
+            Turn right
+          </button>
+          <button type="button" class="btn btn-secondary tour-button" data-nudge="distance:0.8">
+            Closer
+          </button>
+          <button type="button" class="btn btn-secondary tour-button" data-nudge="distance:1.25">
+            Farther
+          </button>
+          <button type="button" class="btn btn-secondary tour-button" data-tour-reset>
+            Reset view
+          </button>
+        </div>
+      </div>
+
+      <p class="text-ink-muted mt-6 text-sm">
+        Placeholder model. The 3D scan of our lodge room is being made.
+      </p>
+      <p class="mt-2 text-sm" role="status" data-tour-status></p>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .tour-stage {
+    position: relative;
+    height: min(70svh, 40rem);
+    min-height: 18rem;
+    overflow: hidden;
+    border: 1px solid var(--color-rule);
+    border-radius: var(--radius-md);
+    background:
+      radial-gradient(ellipse 60% 50% at 50% 60%, rgb(231 201 141 / 0.18), transparent 70%),
+      var(--color-paper);
+  }
+
+  .tour-canvas {
+    display: block;
+    width: 100%;
+    height: 100%;
+    cursor: grab;
+    touch-action: none;
+  }
+  .tour-canvas:active {
+    cursor: grabbing;
+  }
+  .tour-canvas:focus-visible {
+    outline-offset: -4px;
+  }
+
+  .tour-start {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: var(--gutter);
+    text-align: center;
+  }
+
+  .tour-button {
+    min-height: 2.75rem;
+    padding-inline: 1rem;
+  }
+</style>
+
+<script>
+  const root = document.querySelector<HTMLElement>('[data-tour]');
+  const start = root?.querySelector<HTMLButtonElement>('[data-tour-start]');
+  const panel = root?.querySelector<HTMLElement>('[data-tour-start-panel]');
+  const canvas = root?.querySelector<HTMLCanvasElement>('[data-tour-canvas]');
+  const controls = root?.querySelector<HTMLElement>('[data-tour-controls]');
+  const status = root?.querySelector<HTMLElement>('[data-tour-status]');
+
+  if (start && panel && canvas && controls && status) {
+    start.addEventListener('click', async () => {
+      start.disabled = true;
+      status.textContent = 'Loading the 3D view…';
+      try {
+        // Only now does the browser download three.js.
+        const { startTour } = await import('../scripts/tour-scene');
+        canvas.hidden = false;
+        const tour = startTour(canvas);
+        panel.remove();
+        controls.hidden = false;
+        controls.addEventListener('click', (event) => {
+          const button = (event.target as HTMLElement).closest('button');
+          if (!button) return;
+          if (button.hasAttribute('data-tour-reset')) return tour.reset();
+          const [key, amount] = (button.dataset.nudge ?? '').split(':');
+          if (key === 'yaw' || key === 'distance') tour.nudge({ [key]: Number(amount) });
+        });
+        canvas.focus();
+        status.textContent = '3D view loaded.';
+      } catch {
+        canvas.hidden = true;
+        start.disabled = false;
+        status.textContent =
+          'The 3D view could not start in this browser. It needs WebGL, which may be turned off.';
+      }
+    });
+  }
+</script>
