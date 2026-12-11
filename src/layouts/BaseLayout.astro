@@ -3,6 +3,10 @@ import '../styles/global.css';
 import SiteHeader from '../components/SiteHeader.astro';
 import SiteFooter from '../components/SiteFooter.astro';
 import { business } from '../lib/business';
+// The two faces on every page, fetched alongside the CSS so text does not
+// reflow when they arrive. Vite gives them the same URLs the CSS uses.
+import bodyFont from '@fontsource-variable/jost/files/jost-latin-wght-normal.woff2?url';
+import displayFont from '@fontsource-variable/cormorant-garamond/files/cormorant-garamond-latin-wght-normal.woff2?url';
 
 type Props = {
   /** Shown in the browser tab as "<title> · Burbank Lodge No. 406". Leave out on the home page. */
@@ -34,6 +38,9 @@ const themeColor = surface === 'night' ? '#110c07' : '#f3ede2';
     <meta property="og:description" content={description} />
     <meta property="og:url" content={canonical} />
     <link rel="sitemap" href="/sitemap-index.xml" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="preload" href={bodyFont} as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href={displayFont} as="font" type="font/woff2" crossorigin />
     <script is:inline>
       document.documentElement.classList.add('js');
     </script>
