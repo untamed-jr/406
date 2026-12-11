@@ -1,0 +1,44 @@
+---
+import { getCollection } from 'astro:content';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PastMastersWall from '../components/PastMastersWall.astro';
+import { business } from '../lib/business';
+
+const masters = (await getCollection('pastMasters')).map((entry) => entry.data);
+---
+
+<BaseLayout
+  title="Past Masters"
+  description="The Past Masters of Burbank Lodge No. 406, named here with their permission."
+>
+  <div class="mx-auto max-w-(--content-wide) px-(--gutter) py-(--section-space)">
+    <p class="label">Past Masters</p>
+    <h1 class="mt-4">Past Masters</h1>
+    <p class="text-lede text-ink-muted mt-6 max-w-(--content-prose)">
+      Each year the lodge installs a Worshipful Master to lead it. Those who have served are its
+      Past Masters.
+    </p>
+
+    {masters.length > 0 ? (
+      <div class="mt-16">
+        <PastMastersWall masters={masters} />
+      </div>
+    ) : (
+      <p class="mt-14 max-w-(--content-prose)" data-wall-empty>
+        The lodge is asking its Past Masters for permission to name them here. Their names will
+        appear as they agree.
+      </p>
+    )}
+
+    <section aria-labelledby="permission-heading" class="mt-16 max-w-(--content-prose)">
+      <h2 id="permission-heading" class="text-h3">
+        Named only with permission
+      </h2>
+      <p class="mt-4">
+        A Past Master appears on this page only after agreeing to it. To ask for a name or photo to
+        be added, changed or removed, email{' '}
+        <a href={`mailto:${business.email}`}>{business.email}</a>.
+      </p>
+    </section>
+  </div>
+</BaseLayout>

@@ -65,4 +65,23 @@ const history = defineCollection({
   }),
 });
 
-export const collections = { events, history, historySources };
+/**
+ * The Past Masters wall, one Markdown file per Past Master in
+ * src/content/past-masters/. A Past Master is named on the public site only
+ * with their written permission, held by the Secretary: `consent: true` says
+ * it has been given, and an entry without it fails the build.
+ */
+const pastMasters = defineCollection({
+  loader: glob({ pattern: '**/*.md', base: './src/content/past-masters' }),
+  schema: ({ image }) =>
+    z.object({
+      name: z.string().min(3),
+      /** Each year this Past Master was installed as Worshipful Master. */
+      years: z.array(z.number().int().min(1909).max(2100)).min(1),
+      consent: z.literal(true),
+      /** Only with permission for the photo too. */
+      photo: z.object({ src: image(), alt: z.string().min(10) }).optional(),
+    }),
+});
+
+export const collections = { events, history, historySources, pastMasters };

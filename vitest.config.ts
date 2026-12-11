@@ -1,8 +1,14 @@
-import { defineConfig } from 'vitest/config';
+/// <reference types="vitest/config" />
+import { getViteConfig } from 'astro/config';
 
-export default defineConfig({
-  test: {
-    include: ['tests/**/*.test.{ts,tsx}'],
-    environment: 'node',
+// Astro's Vite setup lets tests render .astro components with the container API.
+// The project's config is left out: its Cloudflare adapter only works in a Worker.
+export default getViteConfig(
+  {
+    test: {
+      include: ['tests/**/*.test.{ts,tsx}'],
+      environment: 'node',
+    },
   },
-});
+  { configFile: false },
+);
