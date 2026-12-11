@@ -1,0 +1,139 @@
+---
+import { getCollection } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { bookEntries, books, hasDrafts } from '../../lib/history';
+
+const all = await getCollection('history');
+const covers = books.map((book) => {
+  const entries = bookEntries(all, book.slug);
+  return { ...book, count: entries.length, draft: hasDrafts(entries) };
+});
+---
+
+<BaseLayout
+  title="History"
+  description="Three history books: Burbank Lodge No. 406, Freemasonry in California, and Freemasonry from the medieval stonemasons to today."
+>
+  <section class="mx-auto max-w-(--content-wide) px-(--gutter) pt-(--section-space) pb-14">
+    <p class="label">History</p>
+    <h1 class="mt-4">Three books</h1>
+    <p class="text-lede text-ink-muted mt-6 max-w-(--content-prose)">
+      The story of the lodge, of Freemasonry in California and of Freemasonry itself, kept like a
+      register: short dated entries, each with its sources.
+    </p>
+  </section>
+
+  <section aria-label="The books" class="theme-midnight border-rule border-t">
+    <ol class="mx-auto grid max-w-(--content-wide) gap-14 px-(--gutter) py-(--section-space) md:grid-cols-3 md:gap-10">
+      {covers.map((book) => (
+        <li class="flex flex-col">
+          <a href={`/history/${book.slug}/`} class="cover" data-cover={book.slug}>
+            <span class="cover-frame">
+              <span class="cover-numeral">Book {book.numeral}</span>
+              <span class="cover-title">{book.title}</span>
+              <span class="cover-rule" aria-hidden="true" />
+              <span class="cover-years">{book.years}</span>
+            </span>
+          </a>
+          <p class="text-ink-muted mt-6">{book.description}</p>
+          <p class="label mt-3">
+            {book.count === 1 ? '1 entry' : `${book.count} entries`}
+            {book.draft && ' · Draft'}
+          </p>
+        </li>
+      ))}
+    </ol>
+  </section>
+</BaseLayout>
+
+<style>
+  /* A cloth-bound book with gold foil, drawn in CSS. Gold sits only on these
+     dark covers: on parchment it would fail contrast. */
+  .cover {
+    position: relative;
+    display: block;
+    aspect-ratio: 3 / 4;
+    max-width: 22rem;
+    padding: 1.25rem 1.25rem 1.25rem 2rem;
+    border-radius: 2px 6px 6px 2px;
+    color: var(--color-gold-light);
+    text-decoration: none;
+    background:
+      linear-gradient(
+        90deg,
+        rgb(0 0 0 / 0.45),
+        rgb(0 0 0 / 0) 1.25rem,
+        rgb(255 255 255 / 0.06) 1.5rem,
+        transparent 2rem
+      ),
+      repeating-linear-gradient(0deg, rgb(255 255 255 / 0.025) 0 1px, transparent 1px 3px),
+      repeating-linear-gradient(90deg, rgb(0 0 0 / 0.08) 0 1px, transparent 1px 3px),
+      var(--cloth, var(--color-lodge-blue));
+    box-shadow:
+      0 1px 0 rgb(255 255 255 / 0.06) inset,
+      0 18px 40px -18px rgb(0 0 0 / 0.8),
+      0 2px 6px rgb(0 0 0 / 0.4);
+    transition:
+      translate var(--duration-base) var(--ease-soft),
+      box-shadow var(--duration-base) var(--ease-soft);
+  }
+  .cover[data-cover='burbank-lodge'] {
+    --cloth: var(--color-coal);
+  }
+  .cover[data-cover='freemasonry'] {
+    --cloth: #121a3a;
+  }
+  .cover:hover {
+    translate: 0 -4px;
+    box-shadow:
+      0 1px 0 rgb(255 255 255 / 0.06) inset,
+      0 26px 50px -20px rgb(0 0 0 / 0.85),
+      0 2px 6px rgb(0 0 0 / 0.4);
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .cover {
+      transition: none;
+    }
+    .cover:hover {
+      translate: none;
+    }
+  }
+
+  .cover-frame {
+    display: flex;
+    height: 100%;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 1rem;
+    padding: 1.5rem 1rem;
+    border: 1px solid rgb(201 162 91 / 0.7);
+    outline: 1px solid rgb(201 162 91 / 0.35);
+    outline-offset: -6px;
+    text-align: center;
+  }
+  .cover-numeral {
+    font-size: var(--text-label);
+    font-weight: 500;
+    letter-spacing: var(--text-label--letter-spacing);
+    text-transform: uppercase;
+  }
+  .cover-title {
+    font-family: var(--font-display);
+    font-size: clamp(1.75rem, 3vw, 2.25rem);
+    font-weight: 500;
+    line-height: 1.05;
+    text-wrap: balance;
+  }
+  .cover-rule {
+    width: 3rem;
+    height: 1px;
+    background: currentColor;
+    opacity: 0.7;
+  }
+  .cover-years {
+    font-family: var(--font-display);
+    font-size: 1.125rem;
+    font-style: italic;
+  }
+</style>

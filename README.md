@@ -35,7 +35,7 @@ The public website and admin dashboard for Burbank Lodge No. 406, Free & Accepte
 
 ## What it does
 
-- **Public site:** who the lodge is, its history, events and calendar, how to become a Mason, and the legal pages (privacy, terms, cookies, accessibility). The home page opens on a scroll film into the lodge room, and a 3D tour of the room loads only when a visitor asks for it. Both use placeholder artwork until the lodge room is scanned.
+- **Public site:** who the lodge is, its history, events and calendar, how to become a Mason, and the legal pages (privacy, terms, cookies, accessibility). The home page opens on a scroll film into the lodge room, and a 3D tour of the room loads only when a visitor asks for it. Both use placeholder artwork until the lodge room is scanned. The history is three books kept like a Tyler's Register, every entry citing its sources.
 - **Admin dashboard:** officers sign in with a one-time email code and manage the site. Access is by invitation only.
 - **Per-area permissions:** admins give each person a level (view, edit, or upload for photos) in each area of the dashboard. The database enforces these rules, so the interface can't be used to get around them.
 
