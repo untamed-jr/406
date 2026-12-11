@@ -8,6 +8,8 @@
       "url": [
         "http://localhost:4329/",
         "http://localhost:4329/about/",
+        "http://localhost:4329/history/",
+        "http://localhost:4329/history/california/",
         "http://localhost:4329/events/",
         "http://localhost:4329/calendar/",
         "http://localhost:4329/tour/",

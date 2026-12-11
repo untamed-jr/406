@@ -1,0 +1,298 @@
+---
+import { getCollection, getEntries, render } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { bookEntries, books, folios, getBook, hasDrafts } from '../../lib/history';
+
+export function getStaticPaths() {
+  return books.map((book) => ({ params: { book: book.slug } }));
+}
+
+const book = getBook(Astro.params.book ?? '');
+const entries = bookEntries(await getCollection('history'), book.slug);
+
+const spreads = await Promise.all(
+  entries.map(async (entry, index) => {
+    const sources = await getEntries(entry.data.sources);
+    sources.forEach((source, i) => {
+      if (!source)
+        throw new Error(`${entry.id} cites an unknown source: ${entry.data.sources[i]?.id}`);
+    });
+    return {
+      ...entry.data,
+      anchor: entry.id.split('/')[1]?.replace(/^\d+-/, '') ?? entry.id,
+      folios: folios(index),
+      sources: sources.map((s) => s.data),
+      Content: (await render(entry)).Content,
+    };
+  }),
+);
+const draft = hasDrafts(entries);
+const others = books.filter((b) => b.slug !== book.slug);
+---
+
+<BaseLayout title={`${book.title} · History`} description={book.description}>
+  <div class="mx-auto max-w-(--content-wide) px-(--gutter) py-(--section-space)">
+    <header>
+      <p class="label">
+        <a href="/history/">History</a> · Book {book.numeral}
+      </p>
+      <h1 class="mt-4">{book.title}</h1>
+      <p class="text-lede text-ink-muted mt-6 max-w-(--content-prose)">{book.description}</p>
+      {draft && (
+        <p class="draft-note mt-8 max-w-(--content-prose)" data-draft-note>
+          <strong>Draft.</strong> The lodge has not yet approved this text, and it may change.
+        </p>
+      )}
+    </header>
+
+    <nav aria-labelledby="contents-heading" class="mt-14 max-w-(--content-prose)">
+      <h2 id="contents-heading" class="label">
+        Contents
+      </h2>
+      <ol class="index mt-4">
+        {spreads.map((spread) => (
+          <li>
+            <a href={`#${spread.anchor}`} class="index-row">
+              <span class="index-no" aria-hidden="true">
+                {spread.order}.
+              </span>
+              <span class="index-title">{spread.title}</span>
+              <span class="index-leader" aria-hidden="true" />
+              <span class="index-years">{spread.years}</span>
+            </a>
+          </li>
+        ))}
+      </ol>
+    </nav>
+
+    <ol class="mt-16 grid gap-12 md:gap-16" data-register>
+      {spreads.map((spread) => (
+        <li>
+          <article id={spread.anchor} aria-labelledby={`${spread.anchor}-title`} class="spread">
+            <div class="page page-left">
+              <p class="running-head" aria-hidden="true">
+                {book.title}
+              </p>
+              <p class="label">Entry {spread.order}</p>
+              <p class="register-years">{spread.years}</p>
+              <h2 id={`${spread.anchor}-title`} class="text-h3 mt-4">
+                {spread.title}
+              </h2>
+              <p class="folio folio-left" aria-hidden="true">
+                {spread.folios[0]}
+              </p>
+            </div>
+            <div class="page page-right">
+              <p class="running-head running-head-right" aria-hidden="true">
+                {spread.years}
+              </p>
+              <div class="prose-history">
+                <spread.Content />
+              </div>
+              <h3 class="label mt-8">Sources</h3>
+              <ol class="sources mt-3">
+                {spread.sources.map((source) => (
+                  <li>
+                    {source.author && `${source.author}, `}
+                    <a href={source.url} lang={source.lang} rel="noopener">
+                      {source.title}
+                    </a>
+                    {`, ${source.publisher}`}
+                    {source.year && `, ${source.year}`}.
+                  </li>
+                ))}
+              </ol>
+              <p class="folio folio-right" aria-hidden="true">
+                {spread.folios[1]}
+              </p>
+            </div>
+          </article>
+        </li>
+      ))}
+    </ol>
+
+    {book.note && <p class="text-ink-muted mt-14 max-w-(--content-prose)">{book.note}</p>}
+
+    <nav aria-labelledby="other-books-heading" class="border-rule mt-16 border-t pt-10">
+      <h2 id="other-books-heading" class="label">
+        The other books
+      </h2>
+      <ul class="mt-4 grid gap-3">
+        {others.map((other) => (
+          <li>
+            <a href={`/history/${other.slug}/`}>
+              Book {other.numeral}: {other.title}
+            </a>
+          </li>
+        ))}
+      </ul>
+    </nav>
+  </div>
+</BaseLayout>
+
+<style>
+  .draft-note {
+    padding: 0.875rem 1.125rem;
+    border-left: 3px solid var(--color-accent);
+    background: var(--color-paper-raised);
+  }
+
+  /* Contents: a register index with dotted leaders. */
+  .index {
+    border-top: 1px solid var(--color-rule);
+  }
+  .index-row {
+    display: flex;
+    min-height: 48px;
+    align-items: baseline;
+    gap: 0.75rem;
+    padding: 0.75rem 0;
+    border-bottom: 1px solid var(--color-rule);
+    color: var(--color-ink);
+    text-decoration: none;
+  }
+  .index-row:hover .index-title {
+    text-decoration: underline;
+  }
+  .index-no {
+    min-width: 1.75rem;
+    font-family: var(--font-display);
+    font-size: 1.125rem;
+    color: var(--color-ink-muted);
+  }
+  .index-title {
+    font-family: var(--font-display);
+    font-size: 1.25rem;
+  }
+  .index-leader {
+    flex: 1;
+    min-width: 1rem;
+    border-bottom: 1px dotted var(--color-ink-muted);
+    opacity: 0.6;
+  }
+  .index-years {
+    font-size: var(--text-sm);
+    color: var(--color-ink-muted);
+    white-space: nowrap;
+  }
+
+  /* One entry: a two-page spread on wide screens, one page on narrow ones.
+     The DOM reads left page, then right page, in both layouts. */
+  .spread {
+    position: relative;
+    display: grid;
+    border: 1px solid var(--color-rule);
+    border-radius: var(--radius-sm);
+    background: var(--color-paper-raised);
+    box-shadow: 0 14px 30px -24px rgb(43 38 32 / 0.6);
+    scroll-margin-top: 1.5rem;
+  }
+  @media (min-width: 48rem) {
+    .spread {
+      grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+    }
+    /* The gutter where the pages meet. */
+    .spread::before {
+      content: '';
+      position: absolute;
+      inset: 0 auto 0 calc(5 / 12 * 100%);
+      width: 2.5rem;
+      translate: -50% 0;
+      background: linear-gradient(
+        90deg,
+        transparent,
+        rgb(43 38 32 / 0.08) 45%,
+        rgb(43 38 32 / 0.14) 50%,
+        rgb(43 38 32 / 0.08) 55%,
+        transparent
+      );
+      pointer-events: none;
+    }
+  }
+
+  .page {
+    position: relative;
+    padding: 2.25rem 1.5rem 3.25rem;
+  }
+  @media (min-width: 48rem) {
+    .page {
+      padding: 2.75rem 3rem 3.75rem;
+    }
+  }
+  /* The left page is ruled like a register. */
+  .page-left {
+    background-image: repeating-linear-gradient(
+      to bottom,
+      transparent 0 calc(2.25rem - 1px),
+      rgb(214 203 184 / 0.55) calc(2.25rem - 1px) 2.25rem
+    );
+    border-bottom: 1px solid var(--color-rule);
+  }
+  @media (min-width: 48rem) {
+    .page-left {
+      border-bottom: 0;
+    }
+  }
+
+  .running-head {
+    margin-bottom: 1.5rem;
+    font-family: var(--font-display);
+    font-size: 1rem;
+    font-style: italic;
+    color: var(--color-ink-muted);
+  }
+  .running-head-right {
+    text-align: right;
+  }
+  /* On one page, the second running head and first folio only repeat. */
+  @media (max-width: 47.99rem) {
+    .running-head-right,
+    .folio-left {
+      display: none;
+    }
+    .page-left {
+      padding-bottom: 2.25rem;
+    }
+  }
+  .register-years {
+    margin-top: 0.75rem;
+    font-family: var(--font-display);
+    font-size: clamp(2.5rem, 5vw, 3.75rem);
+    font-weight: 500;
+    line-height: 1;
+    color: var(--color-accent);
+    overflow-wrap: anywhere;
+  }
+  .folio {
+    position: absolute;
+    bottom: 1.25rem;
+    font-family: var(--font-display);
+    font-size: 1rem;
+    color: var(--color-ink-muted);
+  }
+  .folio-left {
+    left: 1.5rem;
+  }
+  .folio-right {
+    right: 1.5rem;
+  }
+  @media (min-width: 48rem) {
+    .folio-left {
+      left: 3rem;
+    }
+    .folio-right {
+      right: 3rem;
+    }
+  }
+
+  .prose-history :global(p + p) {
+    margin-top: 1em;
+  }
+  .sources {
+    display: grid;
+    gap: 0.5rem;
+    font-size: var(--text-sm);
+    color: var(--color-ink-muted);
+    overflow-wrap: anywhere;
+  }
+</style>

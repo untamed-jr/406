@@ -1,6 +1,7 @@
-import { defineCollection } from 'astro:content';
-import { glob } from 'astro/loaders';
+import { defineCollection, reference } from 'astro:content';
+import { file, glob } from 'astro/loaders';
 import { z } from 'astro/zod';
+import { bookSlugs } from './lib/history';
 
 /**
  * Public events, one Markdown file each in src/content/events/. Only events
@@ -27,4 +28,41 @@ const events = defineCollection({
       .refine((e) => !e.end || e.end > e.start, { message: 'end must be after start' }),
 });
 
-export const collections = { events };
+/**
+ * Sources cited by the history books, one entry each in
+ * src/content/history-sources.json. Only the citation is kept here: title,
+ * author, publisher and link. Quotations stay in the private research notes.
+ */
+const historySources = defineCollection({
+  loader: file('src/content/history-sources.json'),
+  schema: z.object({
+    title: z.string().min(3),
+    author: z.string().optional(),
+    publisher: z.string().min(3),
+    /** The year it was published, when the source gives one. */
+    year: z.number().int().min(1300).max(2100).optional(),
+    url: z.url().startsWith('https://'),
+    /** The language of the title, when it is not English (e.g. "es"). */
+    lang: z.string().length(2).optional(),
+  }),
+});
+
+/**
+ * History book entries, one Markdown file per spread in
+ * src/content/history/<book>/. Every entry cites at least one source, and stays
+ * a draft until the lodge approves it.
+ */
+const history = defineCollection({
+  loader: glob({ pattern: '**/*.md', base: './src/content/history' }),
+  schema: z.object({
+    book: z.enum(bookSlugs),
+    order: z.number().int().min(1),
+    title: z.string().min(3).max(60),
+    /** As shown in the register, e.g. "1850" or "1851–1858". */
+    years: z.string().min(4).max(30),
+    status: z.enum(['draft', 'approved']),
+    sources: z.array(reference('historySources')).min(1),
+  }),
+});
+
+export const collections = { events, history, historySources };

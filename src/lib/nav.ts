@@ -3,6 +3,7 @@ export type NavLink = { href: string; label: string };
 /** Main navigation. A page joins this list in the same change that creates it. */
 export const mainNav: readonly NavLink[] = [
   { href: '/about/', label: 'About' },
+  { href: '/history/', label: 'History' },
   { href: '/events/', label: 'Events' },
   { href: '/calendar/', label: 'Calendar' },
   { href: '/becoming-a-mason/', label: 'Becoming a Mason' },
