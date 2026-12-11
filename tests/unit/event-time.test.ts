@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { endsAt, formatDate, formatTimeRange, upcoming } from '../../src/lib/event-time';
+import { endsAt, formatDate, formatTimeRange, recapped, upcoming } from '../../src/lib/event-time';
 
 const at = (iso: string) => new Date(iso);
 
@@ -36,6 +36,18 @@ describe('event times', () => {
     expect(upcoming([nextMonth, lastWeek, ended, tonight], now).map((e) => e.id)).toEqual([
       'tonight',
       'next-month',
+    ]);
+  });
+
+  it('lists past events that have a recap, newest first', () => {
+    const now = at('2027-03-01T12:00:00-08:00');
+    const older = { id: 'older', start: at('2027-01-08T19:00:00-08:00'), recap: 'A good night.' };
+    const newer = { id: 'newer', start: at('2027-02-12T19:00:00-08:00'), recap: 'Another one.' };
+    const noRecap = { id: 'no-recap', start: at('2027-02-20T19:00:00-08:00') };
+    const tonight = { id: 'tonight', start: at('2027-03-01T11:00:00-08:00'), recap: 'Too soon.' };
+    expect(recapped([older, noRecap, tonight, newer], now).map((e) => e.id)).toEqual([
+      'newer',
+      'older',
     ]);
   });
 });

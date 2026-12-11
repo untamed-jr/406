@@ -24,6 +24,17 @@ const events = defineCollection({
         price: z.string().optional(),
         summary: z.string().min(10).max(200),
         flyer: z.object({ src: image(), alt: z.string().min(10) }).optional(),
+        /** Written after the event, for the past events page. */
+        recap: z.string().min(40).max(700).optional(),
+        /**
+         * Photos for the past events page. Only photos an officer of the lodge
+         * has approved for the website (see the photo policy). The page serves
+         * re-encoded copies, which carry no location data.
+         */
+        photos: z
+          .array(z.object({ src: image(), alt: z.string().min(10) }))
+          .max(12)
+          .optional(),
       })
       .refine((e) => !e.end || e.end > e.start, { message: 'end must be after start' }),
 });
