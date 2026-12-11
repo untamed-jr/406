@@ -56,7 +56,7 @@ flowchart LR
   cron[[Daily cron]] --> worker
 ```
 
-- **Astro on a Cloudflare Worker.** Public pages are prerendered to static HTML. Only `/api/*` and the dashboard run on demand.
+- **Astro on a Cloudflare Worker.** Public pages are prerendered to static HTML. Only `/api/*`, the calendar page and the dashboard run on demand.
 - **Supabase** provides sign-in (email one-time codes, sign-ups disabled) and Postgres. Row-level security is the permission boundary, and the dashboard only mirrors it.
 - **The Worker holds the secret key for two endpoints only:** inviting and removing users. Every other request runs as the signed-in user.
 - **A daily scheduled job** keeps the free Supabase project from pausing.
@@ -148,7 +148,7 @@ The site runs without any accounts. Features that need Supabase return a clear "
 | Version | Adds                                                                         |
 | ------- | ---------------------------------------------------------------------------- |
 | 0.1     | Foundation: tooling, CI, design system, site shell, sign-in, user management |
-| 0.2     | Events and RSVPs, and the public calendar                                    |
+| 0.2     | Events and RSVPs, with the public calendar run from the dashboard            |
 | 0.3     | Newsletters                                                                  |
 | 0.4     | Photo library and event highlights                                           |
 | 0.5     | Lodge history books                                                          |

@@ -49,6 +49,7 @@ The first deploy creates a Worker named `burbank-lodge-406` at a `*.workers.dev`
 | Variable | `PUBLIC_SUPABASE_PUBLISHABLE_KEY` | the publishable key                                     |
 | Variable | `CLOUDFLARE_ACCOUNT_ID`           | the Cloudflare account ID                               |
 | Variable | `SITE_URL`                        | where the site runs now, e.g. the `workers.dev` address |
+| Variable | `CALENDAR_ICS_URL`                | the calendar's public iCal address (see below)          |
 
 Then run **Actions → Deploy → Run workflow**, or merge any pull request. The workflow:
 
@@ -57,6 +58,8 @@ Then run **Actions → Deploy → Run workflow**, or merge any pull request. The
 3. deploys the Worker with the public values as variables and the secret key as a Worker secret.
 
 `SITE_URL` decides where invite emails link to. Change it when the lodge's domain moves to the new site, and keep the Supabase redirect URLs in step 1.3 in step with it.
+
+`CALENDAR_ICS_URL` feeds the [calendar page](../src/pages/calendar.astro). In Google Calendar, open **Settings**, choose the lodge's calendar, and copy **Public address in iCal format** (it ends in `/public/basic.ics`; the calendar must be public). The page shows only each entry's title, date and time, never descriptions, locations or guests, and leaves out private, cancelled and "Busy" entries. Without the variable, the page says the calendar can't be loaded.
 
 ## Local development
 

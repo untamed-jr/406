@@ -64,6 +64,8 @@ jobs:
       SITE_URL: ${{ vars.SITE_URL }}
       PUBLIC_SUPABASE_URL: ${{ vars.PUBLIC_SUPABASE_URL }}
       PUBLIC_SUPABASE_PUBLISHABLE_KEY: ${{ vars.PUBLIC_SUPABASE_PUBLISHABLE_KEY }}
+      # Runtime only: the lodge's public Google Calendar feed, read by /calendar/.
+      CALENDAR_ICS_URL: ${{ vars.CALENDAR_ICS_URL }}
     steps:
       - name: Check Cloudflare setup
         id: setup
@@ -101,7 +103,7 @@ jobs:
           SUPABASE_SECRET_KEY: ${{ secrets.SUPABASE_SECRET_KEY }}
         run: |
           args=()
-          for name in SITE_URL PUBLIC_SUPABASE_URL PUBLIC_SUPABASE_PUBLISHABLE_KEY; do
+          for name in SITE_URL PUBLIC_SUPABASE_URL PUBLIC_SUPABASE_PUBLISHABLE_KEY CALENDAR_ICS_URL; do
             if [ -n "${!name}" ]; then args+=(--var "$name:${!name}"); fi
           done
           if [ -n "$SUPABASE_SECRET_KEY" ]; then

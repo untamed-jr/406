@@ -1,0 +1,121 @@
+---
+import { env } from 'cloudflare:workers';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { business } from '../lib/business';
+import type { CalendarEntry } from '../lib/calendar';
+import { formatTimeRange } from '../lib/event-time';
+import { edgeCache, loadCalendar } from '../server/calendar-feed';
+
+// Rendered on each request (and cached), so the page follows the lodge's
+// Google Calendar without a rebuild.
+export const prerender = false;
+
+const result = await loadCalendar({
+  url: env.CALENDAR_ICS_URL,
+  fetch,
+  cache: edgeCache(),
+  now: new Date(),
+});
+
+Astro.response.headers.set(
+  'cache-control',
+  result.status === 'ok' ? 'public, max-age=300' : 'public, max-age=60',
+);
+
+const entries = result.status === 'ok' ? result.entries : [];
+
+// Calendar days are labelled from their YYYY-MM-DD key, read as UTC so the
+// date cannot shift.
+const fromDay = (day: string) => new Date(`${day}T12:00:00Z`);
+const monthName = new Intl.DateTimeFormat('en-US', {
+  timeZone: 'UTC',
+  month: 'long',
+  year: 'numeric',
+});
+const weekday = new Intl.DateTimeFormat('en-US', { timeZone: 'UTC', weekday: 'short' });
+const dayNumber = new Intl.DateTimeFormat('en-US', { timeZone: 'UTC', day: 'numeric' });
+const longDate = new Intl.DateTimeFormat('en-US', {
+  timeZone: 'UTC',
+  weekday: 'long',
+  month: 'long',
+  day: 'numeric',
+});
+const shortDate = new Intl.DateTimeFormat('en-US', {
+  timeZone: 'UTC',
+  month: 'short',
+  day: 'numeric',
+});
+
+function when(entry: CalendarEntry): string {
+  if (!entry.allDay) return formatTimeRange(entry);
+  if (!entry.end) return 'All day';
+  return `All day, until ${shortDate.format(entry.end)}`;
+}
+
+const months: { label: string; entries: CalendarEntry[] }[] = [];
+for (const entry of entries) {
+  const label = monthName.format(fromDay(entry.day));
+  const month = months.at(-1);
+  if (month?.label === label) month.entries.push(entry);
+  else months.push({ label, entries: [entry] });
+}
+---
+
+<BaseLayout
+  title="Calendar"
+  description="The Burbank Lodge No. 406 calendar: meetings, events and the nights the lodge is closed, for the next six months."
+>
+  <div class="mx-auto max-w-(--content-wide) px-(--gutter) py-(--section-space)">
+    <p class="label">Calendar</p>
+    <h1 class="mt-4">Lodge calendar</h1>
+    <div class="text-ink-muted mt-6 max-w-(--content-prose) space-y-3">
+      <p class="text-lede">Meetings, events and the nights the lodge is closed.</p>
+      <p>
+        <strong class="text-ink">Dark</strong> means the lodge is closed that night. Lodge meetings
+        and degrees are for Masons. Events open to everyone are on the{' '}
+        <a href="/events/">events page</a>, with details and flyers.
+      </p>
+    </div>
+
+    {result.status !== 'ok' && (
+      <p class="card mt-14 max-w-(--content-prose)" data-calendar-unavailable>
+        {'The calendar can’t be loaded right now. Call '}
+        <a href={business.phone.href}>{business.phone.display}</a>
+        {' or email '}
+        <a href={`mailto:${business.email}`}>{business.email}</a>
+        {' to ask what is coming up.'}
+      </p>
+    )}
+
+    {result.status === 'ok' && entries.length === 0 && (
+      <p class="mt-14 max-w-(--content-prose)" data-calendar-empty>
+        Nothing is on the calendar for the next six months.
+      </p>
+    )}
+
+    {months.map((month) => (
+      <section class="mt-14" aria-labelledby={`month-${month.entries[0]?.day}`}>
+        <h2 id={`month-${month.entries[0]?.day}`} class="text-h3">
+          {month.label}
+        </h2>
+        <ol class="border-rule mt-5 border-t" data-calendar-month>
+          {month.entries.map((entry) => (
+            <li class="border-rule grid grid-cols-[4.5rem_1fr] gap-x-6 border-b py-5 sm:grid-cols-[5.5rem_1fr]">
+              <time datetime={entry.day} class="flex flex-col leading-tight">
+                <span class="label">{weekday.format(fromDay(entry.day))}</span>
+                <span class="font-display text-ink text-3xl" aria-hidden="true">
+                  {dayNumber.format(fromDay(entry.day))}
+                </span>
+                <span class="sr-only">{longDate.format(fromDay(entry.day))}</span>
+              </time>
+              <div class="self-center">
+                <p class="text-ink text-lg">{entry.title}</p>
+                <p class="text-ink-muted mt-1 text-sm">{when(entry)}</p>
+              </div>
+            </li>
+          ))}
+        </ol>
+      </section>
+    ))}
+  </div>
+</BaseLayout>
