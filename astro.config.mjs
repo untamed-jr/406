@@ -26,5 +26,8 @@ export default defineConfig({
   ],
   vite: {
     plugins: [tailwindcss()],
+    // The 3D tour's chunk (three.js, about 130 KB gzipped) is over Vite's
+    // 500 KB warning on purpose. It loads only when a visitor asks for it.
+    build: { chunkSizeWarningLimit: 600 },
   },
 });

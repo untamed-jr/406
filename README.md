@@ -24,17 +24,18 @@
 [![Astro](https://img.shields.io/github/package-json/dependency-version/untamed-jr/406/astro?label=astro&logo=astro&logoColor=white&color=BC52EE)](https://astro.build)
 [![React](https://img.shields.io/github/package-json/dependency-version/untamed-jr/406/react?label=react&logo=react&logoColor=black&color=61DAFB)](https://react.dev)
 [![Tailwind CSS](https://img.shields.io/github/package-json/dependency-version/untamed-jr/406/tailwindcss?label=tailwind&logo=tailwindcss&logoColor=white&color=06B6D4)](https://tailwindcss.com)
+[![three.js](https://img.shields.io/github/package-json/dependency-version/untamed-jr/406/three?label=three.js&logo=threedotjs&logoColor=white&color=000000)](https://threejs.org)
 [![Supabase](https://img.shields.io/github/package-json/dependency-version/untamed-jr/406/@supabase/supabase-js?label=supabase-js&logo=supabase&logoColor=white&color=3FCF8E)](https://supabase.com)
 [![Cloudflare Workers](https://img.shields.io/github/package-json/dependency-version/untamed-jr/406/dev/wrangler?label=wrangler&logo=cloudflareworkers&logoColor=white&color=F38020)](https://workers.cloudflare.com)
 [![Node](https://img.shields.io/badge/dynamic/json?url=https%3A%2F%2Fraw.githubusercontent.com%2Funtamed-jr%2F406%2Fmain%2Fpackage.json&query=%24.engines.node&label=node&logo=nodedotjs&logoColor=white&color=5FA04E)](.nvmrc)
 
 The public website and admin dashboard for Burbank Lodge No. 406, Free & Accepted Masons, under the Grand Lodge of California. It replaces the lodge's current template site at [burbankmasons.org](https://burbankmasons.org).
 
-**Status:** v0.1 (Foundation) in progress. The infrastructure, database, access model and user-management API are built and tested. The public pages and the dashboard screens come next.
+**Status:** v0.1 (Foundation) in progress. The infrastructure, database, access model, user-management API and public pages are built and tested. The dashboard screens come next.
 
 ## What it does
 
-- **Public site:** who the lodge is, its history, events and calendar, how to become a Mason, and the legal pages (privacy, terms, cookies, accessibility).
+- **Public site:** who the lodge is, its history, events and calendar, how to become a Mason, and the legal pages (privacy, terms, cookies, accessibility). The home page opens on a scroll film into the lodge room, and a 3D tour of the room loads only when a visitor asks for it. Both use placeholder artwork until the lodge room is scanned.
 - **Admin dashboard:** officers sign in with a one-time email code and manage the site. Access is by invitation only.
 - **Per-area permissions:** admins give each person a level (view, edit, or upload for photos) in each area of the dashboard. The database enforces these rules, so the interface can't be used to get around them.
 
