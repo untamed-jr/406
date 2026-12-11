@@ -84,7 +84,8 @@ Every pull request must pass these before it can merge into `main`:
 - A colour contrast test: every surface in the design system must meet WCAG 2.1 AA.
 - Unit tests, plus database tests that run the real migrations and check each access rule as different users.
 - SQL lint on the migrations.
-- Browser tests on desktop and phone sizes, against the built Worker: every page in the sitemap is checked with axe for WCAG 2.1 AA failures, and must set no cookies, store nothing in the browser and make no request to another site. Keyboard and menu behaviour are tested too.
+- Browser tests on desktop and phone sizes, against the built Worker: every page in the sitemap is checked with axe for WCAG 2.1 AA failures, and must set no cookies, store nothing in the browser and make no request to another site. Keyboard and menu behaviour are tested too, and every page must fit a 320-pixel screen without scrolling sideways.
+- Lighthouse on the main pages, three runs each: performance at least 90, accessibility 95, best practices 90 and SEO 90. Reports stay on the CI runner.
 - A production build.
 - A privacy scan: it fails the build if an email address, phone number or secret key appears in the code or in the built site. Only the lodge's own published contact details are allowed.
 - Workflow lint, and CodeQL code scanning.
