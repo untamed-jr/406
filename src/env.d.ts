@@ -16,5 +16,7 @@ declare namespace Cloudflare {
     SUPABASE_SECRET_KEY?: string;
     /** Where invite links point, e.g. a preview URL. Defaults to the built `site`. */
     SITE_URL?: string;
+    /** The public iCalendar (.ics) address of the lodge's Google Calendar, for /calendar/. */
+    CALENDAR_ICS_URL?: string;
   }
 }

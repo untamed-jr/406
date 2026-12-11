@@ -25,7 +25,8 @@ export default defineConfig(
     // Server modules can hold the Supabase secret key. Only the Worker and API
     // routes may import them; browser code calls the /api endpoints instead.
     files: ['src/**/*.{ts,tsx,astro}'],
-    ignores: ['src/server/**', 'src/pages/api/**', 'src/worker.ts'],
+    // Pages rendered on request run only on the server, so they may use them too.
+    ignores: ['src/server/**', 'src/pages/api/**', 'src/pages/calendar.astro', 'src/worker.ts'],
     rules: {
       'no-restricted-imports': [
         'error',

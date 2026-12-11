@@ -37,6 +37,20 @@ test('every public page is accessible, private and complete', async ({
         /^.{40,160}$/,
       );
 
+      // Copy: no link glued to the word before or after it ("on theevents page").
+      const glued = await page.locator('main a, footer a').evaluateAll((links) =>
+        links.flatMap((link) => {
+          const text = (node: ChildNode | null) =>
+            node?.nodeType === Node.TEXT_NODE ? (node.textContent ?? '') : '';
+          const before = text(link.previousSibling);
+          const after = text(link.nextSibling);
+          return /[A-Za-z0-9]$/.test(before) || /^[A-Za-z0-9]/.test(after)
+            ? [`${before.slice(-12)}[${link.textContent}]${after.slice(0, 12)}`]
+            : [];
+        }),
+      );
+      expect.soft(glued, 'links glued to text').toEqual([]);
+
       // Accessibility: no WCAG 2.1 A or AA failures that axe can detect.
       const axe = await new AxeBuilder({ page })
         .withTags(['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa'])
