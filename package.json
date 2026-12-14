@@ -26,14 +26,14 @@
     "lint:sql": "sqlfluff lint supabase/migrations tests/db/supabase-stub.sql"
   },
   "dependencies": {
-    "@astrojs/cloudflare": "14.4.11",
+    "@astrojs/cloudflare": "15.0.0",
     "@astrojs/react": "7.1.10",
-    "@astrojs/sitemap": "3.7.7",
+    "@astrojs/sitemap": "3.7.8",
     "@fontsource-variable/cormorant-garamond": "5.3.1",
     "@fontsource-variable/jost": "5.3.1",
     "@supabase/supabase-js": "2.120.0",
     "@tailwindcss/vite": "4.3.5",
-    "astro": "7.5.0",
+    "astro": "7.5.1",
     "ical.js": "2.2.1",
     "react": "19.3.1",
     "react-dom": "19.3.1",
